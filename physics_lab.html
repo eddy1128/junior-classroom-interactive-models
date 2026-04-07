@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初中物理实验室</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg: #0a0e1a;
+  --bg2: #111827;
+  --bg3: #1a2235;
+  --border: rgba(100,180,255,0.15);
+  --accent: #38bdf8;
+  --accent2: #f59e0b;
+  --accent3: #34d399;
+  --accent4: #f87171;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --glow: 0 0 20px rgba(56,189,248,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans SC', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== STARFIELD BG ===== */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(56,189,248,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(245,158,11,0.05) 0%, transparent 60%);
+  pointer-events:none; z-index:0;
+}
+
+/* ===== HEADER ===== */
+header {
+  position:relative; z-index:10;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,14,26,0.8);
+  backdrop-filter: blur(12px);
+  display:flex; align-items:center; gap:16px;
+}
+.logo {
+  font-family:'ZCOOL XiaoWei', serif;
+  font-size:28px;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:2px;
+}
+.logo-sub { font-size:13px; color:var(--text2); letter-spacing:4px; margin-top:2px; }
+header .badge {
+  margin-left:auto;
+  padding:4px 12px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:12px; color:var(--text2);
+}
+
+/* ===== TABS ===== */
+.tabs {
+  position:relative; z-index:10;
+  display:flex; gap:0;
+  background: var(--bg2);
+  border-bottom:1px solid var(--border);
+  padding: 0 32px;
+  overflow-x:auto;
+}
+.tab {
+  padding:16px 28px;
+  cursor:pointer;
+  font-size:14px; font-weight:500;
+  color:var(--text2);
+  border-bottom:3px solid transparent;
+  transition:all .25s;
+  white-space:nowrap;
+  display:flex; align-items:center; gap:8px;
+}
+.tab:hover { color:var(--text); }
+.tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+.tab-icon { font-size:18px; }
+
+/* ===== MAIN ===== */
+.main {
+  position:relative; z-index:5;
+  padding:32px;
+  max-width:1200px; margin:0 auto;
+}
+
+.course-intro {
+  display:grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap:24px;
+  margin-bottom:28px;
+}
+.intro-card {
+  background:
+    linear-gradient(135deg, rgba(56,189,248,0.14), rgba(52,211,153,0.08)),
+    var(--bg2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px 24px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+}
+.intro-title {
+  font-family:'ZCOOL XiaoWei', serif;
+  font-size:24px;
+  color:var(--text);
+  margin-bottom:10px;
+}
+.intro-text {
+  color:var(--text2);
+  font-size:14px;
+  line-height:1.8;
+}
+.pill-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.pill {
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.04);
+  color:var(--text);
+  font-size:12px;
+}
+.intro-list {
+  display:grid;
+  gap:10px;
+  margin-top:4px;
+}
+.intro-item {
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(100,180,255,0.12);
+}
+.intro-item b {
+  display:block;
+  color:var(--accent);
+  font-size:13px;
+  margin-bottom:4px;
+}
+.intro-item span {
+  color:var(--text2);
+  font-size:12px;
+  line-height:1.6;
+}
+
+/* ===== PANEL ===== */
+.panel { display:none; animation: fadeIn .3s ease; }
+.panel.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+.panel-brief {
+  margin:-6px 0 24px;
+  padding:18px 20px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg, rgba(56,189,248,0.08), rgba(245,158,11,0.05));
+}
+.brief-title {
+  font-size:15px;
+  color:var(--text);
+  font-weight:600;
+  margin-bottom:12px;
+}
+.brief-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap:12px;
+}
+.brief-item {
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(100,180,255,0.1);
+}
+.brief-item b {
+  display:block;
+  color:var(--accent);
+  margin-bottom:6px;
+  font-size:13px;
+}
+.brief-item span {
+  color:var(--text2);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.formula-board {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:0 0 24px;
+}
+.formula-chip {
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid rgba(100,180,255,0.12);
+  background:rgba(255,255,255,0.03);
+  color:var(--accent2);
+  font-size:13px;
+  font-family:monospace;
+}
+
+/* ===== DEMO CARD ===== */
+.demo-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap:24px;
+}
+.demo-card {
+  background: var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:border-color .25s, transform .25s;
+}
+.demo-card:hover { border-color:rgba(100,180,255,0.4); transform:translateY(-2px); }
+.card-header {
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.card-title { font-size:15px; font-weight:500; }
+.card-dot { width:8px; height:8px; border-radius:50%; }
+.card-body { padding:0; }
+
+canvas { display:block; width:100%; }
+
+/* ===== CONTROLS ===== */
+.controls {
+  padding:14px 20px;
+  border-top:1px solid var(--border);
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+}
+.btn {
+  padding:7px 18px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:rgba(56,189,248,0.1);
+  color:var(--accent);
+  cursor:pointer;
+  font-size:13px;
+  font-family:inherit;
+  transition:all .2s;
+}
+.btn:hover { background:rgba(56,189,248,0.2); box-shadow:var(--glow); }
+.btn.danger { color:var(--accent4); background:rgba(248,113,113,0.1); }
+.btn.success { color:var(--accent3); background:rgba(52,211,153,0.1); }
+
+.slider-group { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text2); }
+.slider-group input[type=range] {
+  width:90px; accent-color:var(--accent);
+  -webkit-appearance:none; height:4px;
+  background:var(--bg3); border-radius:2px; cursor:pointer;
+}
+.val-label {
+  min-width:36px; color:var(--accent);
+  font-size:12px; font-weight:500;
+}
+.info-tag {
+  margin-left:auto;
+  font-size:11px; color:var(--text2);
+  padding:3px 8px; border:1px solid var(--border);
+  border-radius:6px;
+}
+
+/* ===== CIRCUIT ===== */
+.circuit-wrap { padding:20px; }
+.circuit-svg { width:100%; }
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-family:'ZCOOL XiaoWei', serif;
+  font-size:22px;
+  color:var(--accent);
+  margin-bottom:24px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.section-title::before {
+  content:'';
+  width:4px; height:22px;
+  background:var(--accent);
+  border-radius:2px;
+  box-shadow:var(--glow);
+}
+
+/* ===== FORMULA BOX ===== */
+.formula {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 16px;
+  font-size:13px; color:var(--accent2);
+  font-family:monospace;
+  margin:0 20px 10px;
+}
+.card-note {
+  margin:0 20px 14px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(100,180,255,0.1);
+  color:var(--text2);
+  font-size:12px;
+  line-height:1.7;
+}
+.card-note strong {
+  color:var(--text);
+  font-weight:500;
+}
+
+@media (max-width: 860px) {
+  .course-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  header,
+  .tabs,
+  .main {
+    padding-left:18px;
+    padding-right:18px;
+  }
+  .tab {
+    padding:14px 18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">⚗️ 初中物理实验室</div>
+    <div class="logo-sub">JUNIOR PHYSICS INTERACTIVE LAB</div>
+  </div>
+  <div class="badge">八年级 · 九年级</div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('mechanics', this)">
+    <span class="tab-icon">🏀</span>力学
+  </div>
+  <div class="tab" onclick="switchTab('optics', this)">
+    <span class="tab-icon">🔦</span>光学
+  </div>
+  <div class="tab" onclick="switchTab('circuit', this)">
+    <span class="tab-icon">⚡</span>电路
+  </div>
+  <div class="tab" onclick="switchTab('thermal', this)">
+    <span class="tab-icon">🌡️</span>热学与声学
+  </div>
+</div>
+
+<div class="main">
+
+<div class="course-intro">
+  <div class="intro-card">
+    <div class="intro-title">中国初中物理核心知识图谱</div>
+    <div class="intro-text">
+      页面按八、九年级常见教学内容组织，重点覆盖机械运动、简单机械、光现象、透镜成像、电路连接、热现象与声现象。每个模型都补了“可观察结论”，方便直接用于课堂讲解、学生探究或板书归纳。
+    </div>
+    <div class="pill-row">
+      <span class="pill">机械运动</span>
+      <span class="pill">力与简单机械</span>
+      <span class="pill">光的反射与折射</span>
+      <span class="pill">凸透镜成像</span>
+      <span class="pill">串并联电路</span>
+      <span class="pill">热传递与物态变化</span>
+      <span class="pill">声音的特性</span>
+    </div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-list">
+      <div class="intro-item">
+        <b>课堂使用建议</b>
+        <span>先调参数观察现象，再用公式和结论解释变化，最后让学生口述“什么变了，什么没变”。</span>
+      </div>
+      <div class="intro-item">
+        <b>适配教材思路</b>
+        <span>优先选择中国初中阶段高频考查知识点，弱化偏高中化的模型表达。</span>
+      </div>
+      <div class="intro-item">
+        <b>演示节奏</b>
+        <span>单个模型控制在 1 到 2 分钟内完成，便于导入新课、课堂讨论和随堂巩固。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MECHANICS ====== -->
+<div class="panel active" id="panel-mechanics">
+  <div class="section-title">力学演示</div>
+  <div class="panel-brief">
+    <div class="brief-title">中国初中力学模块主线</div>
+    <div class="brief-grid">
+      <div class="brief-item">
+        <b>机械运动</b>
+        <span>参照物、速度、平均速度，用“路程和时间”描述物体运动快慢。</span>
+      </div>
+      <div class="brief-item">
+        <b>常见的力</b>
+        <span>重力、弹力、摩擦力，理解力会改变物体的运动状态或形状。</span>
+      </div>
+      <div class="brief-item">
+        <b>压强与浮力</b>
+        <span>压强与受力面积有关，浮沉条件与液体密度、物体密度密切相关。</span>
+      </div>
+      <div class="brief-item">
+        <b>简单机械</b>
+        <span>杠杆、斜面、滑轮等体现“省力、费距离”和机械效率的基本思想。</span>
+      </div>
+    </div>
+  </div>
+  <div class="formula-board">
+    <div class="formula-chip">v = s / t</div>
+    <div class="formula-chip">F₁l₁ = F₂l₂</div>
+    <div class="formula-chip">p = F / S</div>
+    <div class="formula-chip">F浮 = ρ液 g V排</div>
+  </div>
+  <div class="demo-grid">
+
+    <!-- Motion -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#38bdf8"></div>
+        <div class="card-title">机械运动 · 速度与路程</div>
+      </div>
+      <div class="formula">v = s / t &nbsp;|&nbsp; s = vt</div>
+      <div class="card-note"><strong>观察结论：</strong>在速度不变时，路程随时间均匀增加；速度越大，相同时间内通过的路程越长。</div>
+      <canvas id="cvMotion" height="220"></canvas>
+      <div class="controls">
+        <button class="btn" id="btnMotion" onclick="toggleMotion()">▶ 开始</button>
+        <button class="btn danger" onclick="resetMotion()">↺ 重置</button>
+        <div class="slider-group">
+          速度
+          <input type="range" id="slMotionSpeed" min="2" max="12" value="6" oninput="updateMotionLabel()">
+          <span class="val-label" id="lblMotionSpeed">6</span> m/s
+        </div>
+        <div class="info-tag" id="motionInfo">t = 0.0 s | s = 0.0 m</div>
+      </div>
+    </div>
+
+    <!-- Lever -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f59e0b"></div>
+        <div class="card-title">杠杆平衡</div>
+      </div>
+      <div class="formula">动力 × 动力臂 = 阻力 × 阻力臂</div>
+      <div class="card-note"><strong>观察结论：</strong>哪一侧的力和力臂乘积更大，杠杆就向哪一侧转动；增大力臂也能省力。</div>
+      <canvas id="cvLever" height="220"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          左侧力
+          <input type="range" id="slLeverLeftForce" min="1" max="6" value="3" oninput="updateLeverLabel()">
+          <span class="val-label" id="lblLeverLeftForce">3</span> N
+        </div>
+        <div class="slider-group">
+          左臂
+          <input type="range" id="slLeverLeftArm" min="1" max="5" value="3" oninput="updateLeverLabel()">
+          <span class="val-label" id="lblLeverLeftArm">3</span>
+        </div>
+        <div class="slider-group">
+          右侧力
+          <input type="range" id="slLeverRightForce" min="1" max="6" value="3" oninput="updateLeverLabel()">
+          <span class="val-label" id="lblLeverRightForce">3</span> N
+        </div>
+        <div class="slider-group">
+          右臂
+          <input type="range" id="slLeverRightArm" min="1" max="5" value="3" oninput="updateLeverLabel()">
+          <span class="val-label" id="lblLeverRightArm">3</span>
+        </div>
+        <div class="info-tag" id="leverInfo">平衡</div>
+      </div>
+    </div>
+
+    <!-- Inclined plane -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#34d399"></div>
+        <div class="card-title">斜面与摩擦力</div>
+      </div>
+      <div class="formula">斜面越陡，沿斜面向下的分力越大；摩擦力阻碍相对运动</div>
+      <div class="card-note"><strong>观察结论：</strong>增大倾角更容易滑动；增大粗糙程度会减弱滑动趋势，甚至让物体保持静止。</div>
+      <canvas id="cvIncline" height="220"></canvas>
+      <div class="controls">
+        <button class="btn" onclick="slideBlock()">▶ 滑动</button>
+        <button class="btn danger" onclick="resetIncline()">↺ 重置</button>
+        <div class="slider-group">
+          倾角
+          <input type="range" id="slIncAngle" min="10" max="60" value="30" oninput="updateInclineLabel()">
+          <span class="val-label" id="lblIncAngle">30</span>°
+        </div>
+        <div class="slider-group">
+          μ
+          <input type="range" id="slMu" min="0" max="60" value="20" oninput="updateInclineLabel()">
+          <span class="val-label" id="lblMu">0.20</span>
+        </div>
+        <div class="info-tag" id="inclineInfo">a = 1.21 m/s²</div>
+      </div>
+    </div>
+
+    <!-- Buoyancy -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f87171"></div>
+        <div class="card-title">浮力与浮沉条件</div>
+      </div>
+      <div class="formula">F浮 = ρ液 g V排 &nbsp;|&nbsp; 浮沉取决于浮力和重力比较</div>
+      <div class="card-note"><strong>观察结论：</strong>物体密度小于液体密度时会上浮；两者接近时可悬浮；物体更“重”则会下沉。</div>
+      <canvas id="cvBuoyancy" height="220"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          物体密度
+          <input type="range" id="slObjDensity" min="40" max="160" value="80" oninput="updateBuoyancyLabel()">
+          <span class="val-label" id="lblObjDensity">0.80</span> g/cm³
+        </div>
+        <div class="slider-group">
+          液体
+          <select id="selLiquidDensity" onchange="updateBuoyancyLabel()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="1.0">水 1.00</option>
+            <option value="0.8">酒精 0.80</option>
+            <option value="1.2">盐水 1.20</option>
+          </select>
+        </div>
+        <div class="info-tag" id="buoyancyInfo">上浮 | 浸入体积约 80%</div>
+      </div>
+    </div>
+
+    <!-- Pressure -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#60a5fa"></div>
+        <div class="card-title">压强与受力面积</div>
+      </div>
+      <div class="formula">p = F / S &nbsp;|&nbsp; 受力面积越小，压强通常越大</div>
+      <div class="card-note"><strong>观察结论：</strong>在压力相同的情况下，接触面积越小，压强越大；这也是图钉尖、刀刃薄、滑雪板宽的原因。</div>
+      <canvas id="cvPressure" height="220"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          压力
+          <input type="range" id="slPressureForce" min="10" max="80" value="40" oninput="updatePressureLabel()">
+          <span class="val-label" id="lblPressureForce">40</span> N
+        </div>
+        <div class="slider-group">
+          面积
+          <input type="range" id="slPressureArea" min="1" max="8" value="4" oninput="updatePressureLabel()">
+          <span class="val-label" id="lblPressureArea">4</span> cm²
+        </div>
+        <div class="info-tag" id="pressureInfo">p = 10.0 N/cm²</div>
+      </div>
+    </div>
+
+    <!-- Pulley -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#22c55e"></div>
+        <div class="card-title">滑轮与省力效果</div>
+      </div>
+      <div class="formula">定滑轮：不省力但可改变用力方向 &nbsp;|&nbsp; 动滑轮：理想情况下 F ≈ G/2</div>
+      <div class="card-note"><strong>观察结论：</strong>定滑轮主要改变拉力方向；动滑轮能省力，但通常需要拉更长的绳子，体现“省力不省功”的思想。</div>
+      <canvas id="cvPulley" height="220"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          物重
+          <input type="range" id="slPulleyWeight" min="20" max="120" value="60" oninput="updatePulleyLabel()">
+          <span class="val-label" id="lblPulleyWeight">60</span> N
+        </div>
+        <div class="slider-group">
+          类型
+          <select id="selPulleyType" onchange="updatePulleyLabel()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="fixed">定滑轮</option>
+            <option value="movable">动滑轮</option>
+          </select>
+        </div>
+        <div class="info-tag" id="pulleyInfo">拉力约 60 N</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== OPTICS ====== -->
+<div class="panel" id="panel-optics">
+  <div class="section-title">光学演示</div>
+  <div class="formula-board">
+    <div class="formula-chip">入射角 = 反射角</div>
+    <div class="formula-chip">n₁sinθ₁ = n₂sinθ₂</div>
+    <div class="formula-chip">1 / f = 1 / u + 1 / v</div>
+    <div class="formula-chip">m = v / u</div>
+  </div>
+  <div class="demo-grid">
+
+    <!-- Reflection -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#38bdf8"></div>
+        <div class="card-title">光的反射定律</div>
+      </div>
+      <div class="formula">入射角 = 反射角 &nbsp;(法线两侧)</div>
+      <div class="card-note"><strong>观察结论：</strong>光线总是相对法线来测角，改变入射角时，反射角同步改变且始终相等。</div>
+      <canvas id="cvReflect" height="240"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          入射角
+          <input type="range" id="slReflAngle" min="5" max="85" value="40" oninput="drawReflect()">
+          <span class="val-label" id="lblReflAngle">40</span>°
+        </div>
+        <div class="slider-group">
+          镜面类型
+          <select id="selMirror" onchange="drawReflect()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="plane">平面镜</option>
+            <option value="concave">凹面镜</option>
+            <option value="convex">凸面镜</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refraction -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f59e0b"></div>
+        <div class="card-title">光的折射</div>
+      </div>
+      <div class="formula">n₁sinθ₁ = n₂sinθ₂ (斯涅尔定律)</div>
+      <div class="card-note"><strong>观察结论：</strong>光从空气进入水或玻璃时会偏向法线；介质折射能力越强，折射角通常越小。</div>
+      <canvas id="cvRefract" height="240"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          入射角
+          <input type="range" id="slRefractAngle" min="5" max="80" value="45" oninput="drawRefract()">
+          <span class="val-label" id="lblRefractAngle">45</span>°
+        </div>
+        <div class="slider-group">
+          介质
+          <select id="selMedium" onchange="drawRefract()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="1.5">玻璃 n=1.5</option>
+            <option value="1.33">水 n=1.33</option>
+            <option value="2.4">钻石 n=2.4</option>
+          </select>
+        </div>
+        <div class="info-tag" id="refractInfo">折射角: 28.1°</div>
+      </div>
+    </div>
+
+    <!-- Lens -->
+    <div class="demo-card" style="grid-column:span 2">
+      <div class="card-header">
+        <div class="card-dot" style="background:#34d399"></div>
+        <div class="card-title">凸透镜成像</div>
+      </div>
+      <div class="formula">1/f = 1/u + 1/v &nbsp;|&nbsp; 放大率 m = v/u</div>
+      <div class="card-note"><strong>观察结论：</strong>物体在焦点外可以形成实像；当物体移到焦点内，成像变成正立放大的虚像。</div>
+      <canvas id="cvLens" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          物距 u
+          <input type="range" id="slU" min="15" max="60" value="30" oninput="drawLens()">
+          <span class="val-label" id="lblU">30</span> cm
+        </div>
+        <div class="slider-group">
+          焦距 f
+          <input type="range" id="slF" min="8" max="25" value="15" oninput="drawLens()">
+          <span class="val-label" id="lblF">15</span> cm
+        </div>
+        <div class="info-tag" id="lensInfo">实像 | v=30cm | m=1.0x</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== CIRCUIT ====== -->
+<div class="panel" id="panel-circuit">
+  <div class="section-title">电路演示</div>
+  <div class="panel-brief">
+    <div class="brief-title">中国初中电学模块主线</div>
+    <div class="brief-grid">
+      <div class="brief-item">
+        <b>电流与电路</b>
+        <span>认识电源、开关、导线和用电器，理解电流形成条件与电路三种状态。</span>
+      </div>
+      <div class="brief-item">
+        <b>串联与并联</b>
+        <span>比较两种连接方式下电流、电压和用电器工作状态的不同规律。</span>
+      </div>
+      <div class="brief-item">
+        <b>欧姆定律</b>
+        <span>通过电压、电流、电阻三者关系理解 I = U/R，并服务于实验计算。</span>
+      </div>
+      <div class="brief-item">
+        <b>变阻器与测量</b>
+        <span>利用滑动变阻器改变电流，理解电流表、电压表在实验中的作用。</span>
+      </div>
+    </div>
+  </div>
+  <div class="formula-board">
+    <div class="formula-chip">I = U / R</div>
+    <div class="formula-chip">R串 = R₁ + R₂</div>
+    <div class="formula-chip">1 / R并 = 1 / R₁ + 1 / R₂</div>
+    <div class="formula-chip">P = UI</div>
+  </div>
+  <div class="demo-grid">
+
+    <!-- Series circuit -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#38bdf8"></div>
+        <div class="card-title">串联电路 · 欧姆定律</div>
+      </div>
+      <div class="formula">I = U/R &nbsp;|&nbsp; R总 = R₁ + R₂</div>
+      <div class="card-note"><strong>观察结论：</strong>串联时电流处处相等，总电阻增大后，电流减小，各用电器分担总电压。</div>
+      <canvas id="cvSeries" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          电压 U
+          <input type="range" id="slSeriesU" min="1" max="12" value="6" oninput="drawSeries()">
+          <span class="val-label" id="lblSeriesU">6</span> V
+        </div>
+        <div class="slider-group">
+          R₁
+          <input type="range" id="slR1" min="1" max="20" value="5" oninput="drawSeries()">
+          <span class="val-label" id="lblR1">5</span> Ω
+        </div>
+        <div class="slider-group">
+          R₂
+          <input type="range" id="slR2" min="1" max="20" value="7" oninput="drawSeries()">
+          <span class="val-label" id="lblR2">7</span> Ω
+        </div>
+        <div class="info-tag" id="seriesInfo">I=0.50A</div>
+      </div>
+    </div>
+
+    <!-- Parallel circuit -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f59e0b"></div>
+        <div class="card-title">并联电路</div>
+      </div>
+      <div class="formula">1/R总 = 1/R₁ + 1/R₂ &nbsp;|&nbsp; U相同</div>
+      <div class="card-note"><strong>观察结论：</strong>并联各支路两端电压相同，干路电流等于各支路电流之和。</div>
+      <canvas id="cvParallel" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          电压 U
+          <input type="range" id="slParaU" min="1" max="12" value="6" oninput="drawParallel()">
+          <span class="val-label" id="lblParaU">6</span> V
+        </div>
+        <div class="slider-group">
+          R₁
+          <input type="range" id="slPR1" min="1" max="20" value="6" oninput="drawParallel()">
+          <span class="val-label" id="lblPR1">6</span> Ω
+        </div>
+        <div class="slider-group">
+          R₂
+          <input type="range" id="slPR2" min="1" max="20" value="12" oninput="drawParallel()">
+          <span class="val-label" id="lblPR2">12</span> Ω
+        </div>
+        <div class="info-tag" id="paraInfo">I总=1.50A</div>
+      </div>
+    </div>
+
+    <!-- Rheostat -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#34d399"></div>
+        <div class="card-title">滑动变阻器调光</div>
+      </div>
+      <div class="formula">R总增大 → I减小 → 灯泡变暗 &nbsp;|&nbsp; I = U / R总</div>
+      <div class="card-note"><strong>观察结论：</strong>滑片改变接入电路的电阻后，电路电流随之变化，所以灯泡亮度也会变化。这是初中电学实验的核心调节元件。</div>
+      <canvas id="cvRheostat" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          电压 U
+          <input type="range" id="slRheoU" min="1" max="12" value="6" oninput="drawRheostat()">
+          <span class="val-label" id="lblRheoU">6</span> V
+        </div>
+        <div class="slider-group">
+          接入电阻
+          <input type="range" id="slRheoR" min="1" max="20" value="8" oninput="drawRheostat()">
+          <span class="val-label" id="lblRheoR">8</span> Ω
+        </div>
+        <div class="info-tag" id="rheoInfo">I = 0.60 A | 亮度中等</div>
+      </div>
+    </div>
+
+    <!-- Circuit state -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f87171"></div>
+        <div class="card-title">通路、断路与短路</div>
+      </div>
+      <div class="formula">通路有电流 &nbsp;|&nbsp; 断路无电流 &nbsp;|&nbsp; 短路会使电流异常增大</div>
+      <div class="card-note"><strong>观察结论：</strong>开关闭合且电路中只有正常用电器时形成通路；开关断开或导线脱落会形成断路；电流若绕过用电器直接回到电源两端，会造成短路，属于危险状态。</div>
+      <canvas id="cvCircuitState" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          电压 U
+          <input type="range" id="slStateU" min="1" max="12" value="6" oninput="drawCircuitState()">
+          <span class="val-label" id="lblStateU">6</span> V
+        </div>
+        <div class="slider-group">
+          状态
+          <select id="selCircuitState" onchange="drawCircuitState()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="closed">通路</option>
+            <option value="open">断路</option>
+            <option value="short">短路</option>
+          </select>
+        </div>
+        <div class="info-tag" id="circuitStateInfo">通路 | 灯泡发光</div>
+      </div>
+    </div>
+
+    <!-- Safety wiring -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#38bdf8"></div>
+        <div class="card-title">火线、零线、地线</div>
+      </div>
+      <div class="formula">家庭电路常见标识：火线 L · 零线 N · 地线 PE &nbsp;|&nbsp; 地线用于漏电保护</div>
+      <div class="card-note"><strong>观察结论：</strong>火线和零线共同给用电器供电；地线平时不参与正常工作，但在外壳漏电时能把危险电流导向大地，配合漏电保护提升安全性。</div>
+      <canvas id="cvSafetyWire" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          场景
+          <select id="selSafetyMode" onchange="drawSafetyWire()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="normal">正常工作</option>
+            <option value="leak-safe">外壳漏电，但有地线</option>
+            <option value="leak-risk">外壳漏电，且无地线</option>
+          </select>
+        </div>
+        <div class="info-tag" id="safetyInfo">正常 | 地线待命</div>
+      </div>
+    </div>
+
+    <!-- Fuse -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f59e0b"></div>
+        <div class="card-title">保险丝与过载保护</div>
+      </div>
+      <div class="formula">电流过大的常见原因：短路、用电器总功率过大 &nbsp;|&nbsp; 保险丝在过流时熔断保护电路</div>
+      <div class="card-note"><strong>观察结论：</strong>正常工作时保险丝允许电流通过；当电流超过额定值过多时，保险丝会熔断，切断电路，避免导线过热和事故扩大。</div>
+      <canvas id="cvFuse" height="260"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          实际电流
+          <input type="range" id="slFuseCurrent" min="1" max="12" value="4" oninput="drawFuse()">
+          <span class="val-label" id="lblFuseCurrent">4</span> A
+        </div>
+        <div class="slider-group">
+          保险丝额定值
+          <select id="selFuseRating" onchange="drawFuse()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:12px;">
+            <option value="3">3 A</option>
+            <option value="5" selected>5 A</option>
+            <option value="10">10 A</option>
+          </select>
+        </div>
+        <div class="info-tag" id="fuseInfo">正常 | 未熔断</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== THERMAL ====== -->
+<div class="panel" id="panel-thermal">
+  <div class="section-title">热学与声学演示</div>
+  <div class="formula-board">
+    <div class="formula-chip">Q = cmΔT</div>
+    <div class="formula-chip">v = λf</div>
+    <div class="formula-chip">f = 1 / T</div>
+    <div class="formula-chip">冰点 0°C · 沸点 100°C</div>
+  </div>
+  <div class="demo-grid">
+
+    <!-- Heat conduction -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#f87171"></div>
+        <div class="card-title">热传导可视化</div>
+      </div>
+      <div class="formula">Q = cm△T &nbsp;|&nbsp; c水 = 4200 J/(kg·℃)</div>
+      <div class="card-note"><strong>观察结论：</strong>热量总是从高温物体传向低温物体，温差越明显，热传递现象越容易观察。</div>
+      <canvas id="cvHeat" height="220"></canvas>
+      <div class="controls">
+        <button class="btn" id="btnHeat" onclick="toggleHeat()">▶ 加热</button>
+        <button class="btn danger" onclick="resetHeat()">↺ 冷却</button>
+        <div class="slider-group">
+          热源温度
+          <input type="range" id="slHeatTemp" min="50" max="300" value="150" oninput="updateHeatLabel()">
+          <span class="val-label" id="lblHeatTemp">150</span>°C
+        </div>
+        <div class="info-tag" id="heatInfo">当前温度: 25°C</div>
+      </div>
+    </div>
+
+    <!-- Sound wave -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#a78bfa"></div>
+        <div class="card-title">声波传播</div>
+      </div>
+      <div class="formula">v声 = 340 m/s &nbsp;|&nbsp; v = λf &nbsp;|&nbsp; f = 1/T</div>
+      <div class="card-note"><strong>观察结论：</strong>频率越高，音调越高；振幅越大，响度通常越大。波长会随频率变化。</div>
+      <canvas id="cvSound" height="220"></canvas>
+      <div class="controls">
+        <button class="btn" id="btnSound" onclick="toggleSound()">▶ 播放</button>
+        <div class="slider-group">
+          频率
+          <input type="range" id="slFreq" min="1" max="10" value="3" oninput="updateSoundLabel()">
+          <span class="val-label" id="lblFreq">3</span> Hz
+        </div>
+        <div class="slider-group">
+          振幅
+          <input type="range" id="slAmp" min="5" max="40" value="20" oninput="updateSoundLabel()">
+          <span class="val-label" id="lblAmp">20</span>
+        </div>
+        <div class="info-tag" id="soundInfo">λ = 113 m</div>
+      </div>
+    </div>
+
+    <!-- Thermometer -->
+    <div class="demo-card">
+      <div class="card-header">
+        <div class="card-dot" style="background:#34d399"></div>
+        <div class="card-title">温度计 · 物态变化</div>
+      </div>
+      <div class="formula">冰点 0°C → 沸点 100°C &nbsp;|&nbsp; 汽化/液化/熔化</div>
+      <div class="card-note"><strong>观察结论：</strong>0°C 和 100°C 是水的重要状态节点，温度变化会伴随固、液、气三态之间的转化。</div>
+      <canvas id="cvThermo" height="220"></canvas>
+      <div class="controls">
+        <div class="slider-group">
+          温度
+          <input type="range" id="slThermo" min="-20" max="130" value="25" oninput="drawThermo()">
+          <span class="val-label" id="lblThermo">25</span>°C
+        </div>
+        <div class="info-tag" id="thermoState">液态水</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ============================================================
+// UTILS
+// ============================================================
+function getCanvas(id){ return document.getElementById(id); }
+function getCtx(id){ const c=getCanvas(id); c.width=c.offsetWidth||c.clientWidth||400; return c.getContext('2d'); }
+
+function resizeAllCanvas(){
+  document.querySelectorAll('canvas').forEach(c=>{
+    const r=c.getBoundingClientRect();
+    if(r.width>0) c.width=r.width;
+  });
+}
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(name, tabEl){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  if(tabEl) tabEl.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  setTimeout(()=>{ redrawAll(); },50);
+}
+
+// ============================================================
+// MOTION
+// ============================================================
+let motionAnim=null, motionRunning=false, motionTime=0, motionDistance=0;
+function updateMotionLabel(){
+  const speed=parseFloat(document.getElementById('slMotionSpeed').value);
+  document.getElementById('lblMotionSpeed').textContent=speed;
+  if(!motionRunning) drawMotion();
+}
+function resetMotion(){
+  cancelAnimationFrame(motionAnim);
+  motionAnim=null;
+  motionRunning=false;
+  motionTime=0;
+  motionDistance=0;
+  document.getElementById('btnMotion').textContent='▶ 开始';
+  drawMotion();
+}
+function toggleMotion(){
+  if(motionDistance >= 100){
+    motionTime=0;
+    motionDistance=0;
+  }
+  if(motionRunning){
+    motionRunning=false;
+    cancelAnimationFrame(motionAnim);
+    document.getElementById('btnMotion').textContent='▶ 继续';
+    return;
+  }
+  motionRunning=true;
+  document.getElementById('btnMotion').textContent='⏸ 暂停';
+  let last=null;
+  function step(ts){
+    if(!motionRunning) return;
+    if(!last) last=ts;
+    const dt=Math.min((ts-last)/1000,0.05);
+    last=ts;
+    const speed=parseFloat(document.getElementById('slMotionSpeed').value);
+    motionTime=Math.min(motionTime+dt, 12);
+    motionDistance=Math.min(motionDistance+speed*dt, 100);
+    drawMotion();
+    if(motionDistance >= 100){
+      motionRunning=false;
+      document.getElementById('btnMotion').textContent='▶ 再来一次';
+      return;
+    }
+    motionAnim=requestAnimationFrame(step);
+  }
+  motionAnim=requestAnimationFrame(step);
+}
+function drawMotion(){
+  const speed=parseFloat(document.getElementById('slMotionSpeed').value);
+  document.getElementById('lblMotionSpeed').textContent=speed;
+  document.getElementById('motionInfo').textContent='t = '+motionTime.toFixed(1)+' s | s = '+motionDistance.toFixed(1)+' m';
+  const ctx=getCtx('cvMotion');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const roadY=H-54, startX=36, endX=W-36;
+  ctx.fillStyle='rgba(255,255,255,0.03)';
+  ctx.fillRect(startX, roadY-16, endX-startX, 36);
+  ctx.strokeStyle='rgba(56,189,248,0.35)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(startX, roadY+20);
+  ctx.lineTo(endX, roadY+20);
+  ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,0.12)';
+  ctx.lineWidth=1;
+  for(let i=0;i<=10;i++){
+    const x=startX+(endX-startX)*i/10;
+    ctx.beginPath();
+    ctx.moveTo(x, roadY+14);
+    ctx.lineTo(x, roadY+26);
+    ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.42)';
+    ctx.font='10px Noto Sans SC';
+    ctx.textAlign='center';
+    ctx.fillText((i*10)+'m', x, roadY+40);
+  }
+  const progress=motionDistance/100;
+  const carX=startX+(endX-startX)*progress;
+  const bodyY=roadY-26;
+  const bodyGrad=ctx.createLinearGradient(carX-24, 0, carX+26, 0);
+  bodyGrad.addColorStop(0, '#38bdf8');
+  bodyGrad.addColorStop(1, '#0ea5e9');
+  ctx.fillStyle=bodyGrad;
+  ctx.beginPath();
+  ctx.roundRect(carX-24, bodyY, 50, 18, 7);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(carX-10, bodyY);
+  ctx.lineTo(carX+4, bodyY-10);
+  ctx.lineTo(carX+20, bodyY-10);
+  ctx.lineTo(carX+24, bodyY);
+  ctx.closePath();
+  ctx.fill();
+  [-12, 14].forEach(offset=>{
+    ctx.fillStyle='#0f172a';
+    ctx.beginPath();
+    ctx.arc(carX+offset, roadY-2, 7, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.35)';
+    ctx.beginPath();
+    ctx.arc(carX+offset, roadY-2, 3, 0, Math.PI*2);
+    ctx.fill();
+  });
+  ctx.fillStyle='rgba(255,255,255,0.7)';
+  ctx.font='12px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('速度保持 '+speed+' m/s', 18, 24);
+  ctx.fillText('同一时间比较路程，同一路程比较时间', 18, 44);
+}
+
+// ============================================================
+// LEVER
+// ============================================================
+function updateLeverLabel(){
+  const leftForce=parseFloat(document.getElementById('slLeverLeftForce').value);
+  const leftArm=parseFloat(document.getElementById('slLeverLeftArm').value);
+  const rightForce=parseFloat(document.getElementById('slLeverRightForce').value);
+  const rightArm=parseFloat(document.getElementById('slLeverRightArm').value);
+  document.getElementById('lblLeverLeftForce').textContent=leftForce;
+  document.getElementById('lblLeverLeftArm').textContent=leftArm;
+  document.getElementById('lblLeverRightForce').textContent=rightForce;
+  document.getElementById('lblLeverRightArm').textContent=rightArm;
+  const leftTorque=leftForce*leftArm;
+  const rightTorque=rightForce*rightArm;
+  let text='平衡';
+  if(Math.abs(leftTorque-rightTorque) > 0.15){
+    text = leftTorque > rightTorque ? '左侧下沉' : '右侧下沉';
+  }
+  document.getElementById('leverInfo').textContent=text+' | 左='+leftTorque.toFixed(1)+' 右='+rightTorque.toFixed(1);
+  drawLever();
+}
+function drawLever(){
+  const ctx=getCtx('cvLever');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const leftForce=parseFloat(document.getElementById('slLeverLeftForce').value);
+  const leftArm=parseFloat(document.getElementById('slLeverLeftArm').value);
+  const rightForce=parseFloat(document.getElementById('slLeverRightForce').value);
+  const rightArm=parseFloat(document.getElementById('slLeverRightArm').value);
+  document.getElementById('lblLeverLeftForce').textContent=leftForce;
+  document.getElementById('lblLeverLeftArm').textContent=leftArm;
+  document.getElementById('lblLeverRightForce').textContent=rightForce;
+  document.getElementById('lblLeverRightArm').textContent=rightArm;
+  const leftTorque=leftForce*leftArm;
+  const rightTorque=rightForce*rightArm;
+  const diff=Math.max(-1, Math.min(1, (rightTorque-leftTorque)/14));
+  const angle=diff*0.24;
+  let text='平衡';
+  if(Math.abs(leftTorque-rightTorque) > 0.15){
+    text = leftTorque > rightTorque ? '左侧下沉' : '右侧下沉';
+  }
+  document.getElementById('leverInfo').textContent=text+' | 左='+leftTorque.toFixed(1)+' 右='+rightTorque.toFixed(1);
+  ctx.clearRect(0,0,W,H);
+  const pivotX=W/2, pivotY=H/2+22, beamLen=Math.min(W*0.74, 280);
+  ctx.fillStyle='rgba(56,189,248,0.08)';
+  ctx.beginPath();
+  ctx.moveTo(pivotX, pivotY-18);
+  ctx.lineTo(pivotX-24, pivotY+34);
+  ctx.lineTo(pivotX+24, pivotY+34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle='rgba(56,189,248,0.5)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(pivotX-24, pivotY+34);
+  ctx.lineTo(pivotX, pivotY-18);
+  ctx.lineTo(pivotX+24, pivotY+34);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.save();
+  ctx.translate(pivotX, pivotY-18);
+  ctx.rotate(angle);
+  ctx.strokeStyle='rgba(245,158,11,0.9)';
+  ctx.lineWidth=6;
+  ctx.lineCap='round';
+  ctx.beginPath();
+  ctx.moveTo(-beamLen/2, 0);
+  ctx.lineTo(beamLen/2, 0);
+  ctx.stroke();
+  const unit=beamLen/12;
+  const leftX=-leftArm*unit;
+  const rightX=rightArm*unit;
+  drawLeverMass(ctx, leftX, leftForce, '#38bdf8', '左');
+  drawLeverMass(ctx, rightX, rightForce, '#f87171', '右');
+  ctx.fillStyle='rgba(255,255,255,0.45)';
+  ctx.font='10px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText(leftArm+' 格', leftX, 30);
+  ctx.fillText(rightArm+' 格', rightX, 30);
+  ctx.restore();
+  ctx.fillStyle='rgba(255,255,255,0.6)';
+  ctx.font='12px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('比较两侧力矩大小，不只看力，还要看力臂。', 18, 24);
+}
+function drawLeverMass(ctx, x, force, color, label){
+  ctx.strokeStyle='rgba(255,255,255,0.18)';
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, 0);
+  ctx.lineTo(x, 40);
+  ctx.stroke();
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.roundRect(x-16, 40, 32, 24, 5);
+  ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.92)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText(label+force+'N', x, 56);
+}
+
+// ============================================================
+// INCLINED PLANE
+// ============================================================
+let inclineAnim=null, blockPos=0, blockRunning=false;
+function updateInclineLabel(){
+  const theta=parseFloat(document.getElementById('slIncAngle').value)*Math.PI/180;
+  const mu=parseFloat(document.getElementById('slMu').value)/100;
+  const a=9.8*(Math.sin(theta)-mu*Math.cos(theta));
+  document.getElementById('lblIncAngle').textContent=document.getElementById('slIncAngle').value;
+  document.getElementById('lblMu').textContent=mu.toFixed(2);
+  document.getElementById('inclineInfo').textContent=a>0?'会滑动 | 趋势 '+a.toFixed(2):'保持静止 | 摩擦较大';
+  drawInclineStatic();
+}
+function drawInclineBase(ctx, theta){
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const bx=30, by=H-30, tx=W-30, ty=H-30-(tx-bx)*Math.tan(theta);
+  ctx.fillStyle='rgba(56,189,248,0.08)';
+  ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(tx,by); ctx.lineTo(tx,ty); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(56,189,248,0.5)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(tx,ty); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(tx,by); ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.45)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('倾角 '+Math.round(theta*180/Math.PI)+'°', bx+10, by-10);
+  return {bx,by,tx,ty};
+}
+function drawBlock(ctx, bx, by, tx, ty, t, theta){
+  const frac=Math.min(t,0.9);
+  const cx=tx + (bx-tx)*frac - Math.sin(theta)*16;
+  const cy=ty + (by-ty)*frac - Math.cos(theta)*16;
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(-theta);
+  ctx.fillStyle='#f59e0b';
+  ctx.fillRect(-16,-16,32,32);
+  ctx.strokeStyle='#d97706'; ctx.lineWidth=2;
+  ctx.strokeRect(-16,-16,32,32);
+  ctx.strokeStyle='rgba(52,211,153,0.8)';
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(26,0);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(26,0);
+  ctx.lineTo(18,-5);
+  ctx.lineTo(18,5);
+  ctx.closePath();
+  ctx.fillStyle='rgba(52,211,153,0.8)';
+  ctx.fill();
+  ctx.restore();
+}
+function drawInclineStatic(){
+  const ctx=getCtx('cvIncline');
+  const theta=parseFloat(document.getElementById('slIncAngle').value)*Math.PI/180;
+  const {bx,by,tx,ty}=drawInclineBase(ctx,theta);
+  drawBlock(ctx,bx,by,tx,ty,0,theta);
+}
+function resetIncline(){
+  cancelAnimationFrame(inclineAnim); blockRunning=false; blockPos=0;
+  drawInclineStatic();
+}
+function slideBlock(){
+  if(blockRunning) return;
+  const theta=parseFloat(document.getElementById('slIncAngle').value)*Math.PI/180;
+  const mu=parseFloat(document.getElementById('slMu').value)/100;
+  const a=9.8*(Math.sin(theta)-mu*Math.cos(theta));
+  if(a<=0){ updateInclineLabel(); return; }
+  blockRunning=true; blockPos=0;
+  let last=null, v=0;
+  const ctx=getCtx('cvIncline');
+  function step(ts){
+    if(!last) last=ts;
+    const dt=Math.min((ts-last)/1000,0.05); last=ts;
+    v+=a*dt; blockPos+=v*dt*0.05;
+    const {bx,by,tx,ty}=drawInclineBase(ctx,theta);
+    drawBlock(ctx,bx,by,tx,ty,blockPos,theta);
+    if(blockPos<0.9 && blockRunning) inclineAnim=requestAnimationFrame(step);
+    else blockRunning=false;
+  }
+  requestAnimationFrame(step);
+}
+
+// ============================================================
+// BUOYANCY
+// ============================================================
+function updateBuoyancyLabel(){
+  const objDensity=(parseFloat(document.getElementById('slObjDensity').value)/100).toFixed(2);
+  document.getElementById('lblObjDensity').textContent=objDensity;
+  drawBuoyancy();
+}
+function drawBuoyancy(){
+  const ctx=getCtx('cvBuoyancy');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const objDensity=parseFloat(document.getElementById('slObjDensity').value)/100;
+  document.getElementById('lblObjDensity').textContent=objDensity.toFixed(2);
+  const liquidDensity=parseFloat(document.getElementById('selLiquidDensity').value);
+  const mediumName=document.getElementById('selLiquidDensity').options[document.getElementById('selLiquidDensity').selectedIndex].text;
+  ctx.clearRect(0,0,W,H);
+
+  const waterTop=68, left=52, right=W-52, bottom=H-26;
+  ctx.strokeStyle='rgba(255,255,255,0.18)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(left, 26);
+  ctx.lineTo(left, bottom);
+  ctx.lineTo(right, bottom);
+  ctx.lineTo(right, 26);
+  ctx.stroke();
+  const waterGrad=ctx.createLinearGradient(0, waterTop, 0, bottom);
+  waterGrad.addColorStop(0, 'rgba(56,189,248,0.32)');
+  waterGrad.addColorStop(1, 'rgba(14,165,233,0.12)');
+  ctx.fillStyle=waterGrad;
+  ctx.fillRect(left, waterTop, right-left, bottom-waterTop);
+  ctx.strokeStyle='rgba(125,211,252,0.8)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(left, waterTop);
+  ctx.lineTo(right, waterTop);
+  ctx.stroke();
+
+  const blockW=66, blockH=52, centerX=W/2;
+  let state='悬浮';
+  let submergeRatio=1;
+  let topY=waterTop+42;
+  if(Math.abs(objDensity-liquidDensity) < 0.03){
+    state='悬浮';
+    submergeRatio=1;
+    topY=waterTop+42;
+  } else if(objDensity < liquidDensity){
+    state='上浮';
+    submergeRatio=Math.max(0.2, Math.min(0.98, objDensity/liquidDensity));
+    topY=waterTop-blockH*(1-submergeRatio)+12;
+  } else {
+    state='下沉';
+    submergeRatio=1;
+    topY=bottom-blockH-6;
+  }
+
+  const blockGrad=ctx.createLinearGradient(centerX-blockW/2, topY, centerX+blockW/2, topY+blockH);
+  blockGrad.addColorStop(0, '#f59e0b');
+  blockGrad.addColorStop(1, '#ea580c');
+  ctx.fillStyle=blockGrad;
+  ctx.beginPath();
+  ctx.roundRect(centerX-blockW/2, topY, blockW, blockH, 8);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.18)';
+  ctx.stroke();
+
+  if(state==='上浮'){
+    ctx.strokeStyle='rgba(255,255,255,0.2)';
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(centerX-blockW/2-16, waterTop+12);
+    ctx.lineTo(centerX+blockW/2+16, waterTop+12);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  drawForceArrow(ctx, centerX-52, topY+blockH/2, -34, '#34d399', 'F浮');
+  drawForceArrow(ctx, centerX+52, topY+blockH/2, 34, '#f87171', 'G');
+  ctx.fillStyle='rgba(255,255,255,0.6)';
+  ctx.font='12px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('液体: '+mediumName, 18, 24);
+  ctx.fillText('物体密度: '+objDensity.toFixed(2)+' g/cm³', 18, 44);
+  const ratioText='浸入体积约 '+Math.round(submergeRatio*100)+'%';
+  document.getElementById('buoyancyInfo').textContent=state+' | '+ratioText;
+}
+function drawForceArrow(ctx, x, y, dy, color, label){
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x, y+dy);
+  ctx.stroke();
+  const dir=Math.sign(dy) || 1;
+  ctx.beginPath();
+  ctx.moveTo(x, y+dy);
+  ctx.lineTo(x-5, y+dy-8*dir);
+  ctx.lineTo(x+5, y+dy-8*dir);
+  ctx.closePath();
+  ctx.fill();
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText(label, x, y+dy-(dir>0?-16:10));
+}
+
+// ============================================================
+// PRESSURE
+// ============================================================
+function updatePressureLabel(){
+  drawPressure();
+}
+function drawPressure(){
+  const ctx=getCtx('cvPressure');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const force=parseFloat(document.getElementById('slPressureForce').value);
+  const area=parseFloat(document.getElementById('slPressureArea').value);
+  document.getElementById('lblPressureForce').textContent=force;
+  document.getElementById('lblPressureArea').textContent=area;
+  const pressure=force/area;
+  document.getElementById('pressureInfo').textContent='p = '+pressure.toFixed(1)+' N/cm²';
+
+  ctx.clearRect(0,0,W,H);
+  const sandTop=H-74;
+  ctx.fillStyle='rgba(245,158,11,0.15)';
+  ctx.fillRect(24, sandTop, W-48, 52);
+  ctx.strokeStyle='rgba(245,158,11,0.35)';
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(24, sandTop);
+  ctx.lineTo(W-24, sandTop);
+  ctx.stroke();
+
+  const baseWidth=24+area*10;
+  const depth=Math.min(24, pressure*0.9);
+  const blockX=W/2-baseWidth/2;
+  const blockY=sandTop-78+depth*0.15;
+  ctx.fillStyle='rgba(56,189,248,0.12)';
+  ctx.beginPath();
+  ctx.ellipse(W/2, sandTop+6, baseWidth*0.65, 10+depth*0.45, 0, 0, Math.PI*2);
+  ctx.fill();
+  const blockGrad=ctx.createLinearGradient(blockX, blockY, blockX+baseWidth, blockY+58);
+  blockGrad.addColorStop(0, '#38bdf8');
+  blockGrad.addColorStop(1, '#2563eb');
+  ctx.fillStyle=blockGrad;
+  ctx.beginPath();
+  ctx.roundRect(blockX, blockY, baseWidth, 58, 8);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.18)';
+  ctx.stroke();
+
+  drawForceArrow(ctx, W/2, blockY-8, 34, '#f87171', 'F');
+  ctx.fillStyle='rgba(255,255,255,0.58)';
+  ctx.font='12px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('压力一定时，面积变小，压强增大。', 18, 24);
+  ctx.fillText('当前接触宽度示意: '+area+' cm²', 18, 44);
+}
+
+// ============================================================
+// PULLEY
+// ============================================================
+function updatePulleyLabel(){
+  drawPulley();
+}
+function drawPulley(){
+  const ctx=getCtx('cvPulley');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const weight=parseFloat(document.getElementById('slPulleyWeight').value);
+  const type=document.getElementById('selPulleyType').value;
+  document.getElementById('lblPulleyWeight').textContent=weight;
+  const effort=type==='fixed' ? weight : weight/2;
+  document.getElementById('pulleyInfo').textContent=(type==='fixed'?'改变方向':'省力约一半')+' | 拉力约 '+effort.toFixed(0)+' N';
+
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,0.2)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(24, 26);
+  ctx.lineTo(W-24, 26);
+  ctx.stroke();
+
+  if(type==='fixed'){
+    const cx=W/2, cy=76, r=26;
+    ctx.strokeStyle='rgba(56,189,248,0.8)';
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, 26);
+    ctx.lineTo(cx, cy-r);
+    ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,0.5)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(cx-r, cy);
+    ctx.lineTo(cx-r, 152);
+    ctx.lineTo(cx+r, cy);
+    ctx.lineTo(cx+r, 162);
+    ctx.stroke();
+    drawLoadBlock(ctx, cx-r, 152, weight);
+    drawForceArrow(ctx, cx+r, 164, 38, '#34d399', 'F');
+    ctx.fillStyle='rgba(255,255,255,0.6)';
+    ctx.font='12px Noto Sans SC';
+    ctx.textAlign='left';
+    ctx.fillText('定滑轮：主要改变拉力方向。', 18, 24);
+  } else {
+    const topX=W/2-82, topY=42, pulleyX=W/2, pulleyY=118, r=24;
+    ctx.strokeStyle='rgba(255,255,255,0.5)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(topX, topY);
+    ctx.lineTo(topX, pulleyY);
+    ctx.arc(pulleyX, pulleyY, r, Math.PI, 0, false);
+    ctx.lineTo(pulleyX+r+58, pulleyY+46);
+    ctx.stroke();
+    ctx.strokeStyle='rgba(56,189,248,0.85)';
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.arc(pulleyX, pulleyY, r, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pulleyX, pulleyY+r);
+    ctx.lineTo(pulleyX, pulleyY+68);
+    ctx.stroke();
+    drawLoadBlock(ctx, pulleyX, pulleyY+68, weight);
+    drawForceArrow(ctx, pulleyX+r+58, pulleyY+46, 34, '#34d399', 'F');
+    ctx.fillStyle='rgba(255,255,255,0.6)';
+    ctx.font='12px Noto Sans SC';
+    ctx.textAlign='left';
+    ctx.fillText('动滑轮：两段绳子共同承担重物。', 18, 24);
+  }
+}
+function drawLoadBlock(ctx, x, y, weight){
+  const width=54, height=34;
+  const left=x-width/2;
+  const grad=ctx.createLinearGradient(left, y, left+width, y+height);
+  grad.addColorStop(0, '#f59e0b');
+  grad.addColorStop(1, '#ea580c');
+  ctx.fillStyle=grad;
+  ctx.beginPath();
+  ctx.roundRect(left, y, width, height, 8);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.18)';
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.92)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText(weight+'N', x, y+21);
+}
+
+// ============================================================
+// OPTICS - REFLECTION
+// ============================================================
+function drawReflect(){
+  const ctx=getCtx('cvReflect');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const ang=parseFloat(document.getElementById('slReflAngle').value);
+  document.getElementById('lblReflAngle').textContent=ang;
+  ctx.clearRect(0,0,W,H);
+  const mx=W/2, my=H/2+20;
+  const type=document.getElementById('selMirror').value;
+
+  // Mirror
+  ctx.lineWidth=4; ctx.lineCap='round';
+  if(type==='plane'){
+    ctx.strokeStyle='rgba(148,163,184,0.8)';
+    ctx.beginPath(); ctx.moveTo(mx-80,my); ctx.lineTo(mx+80,my); ctx.stroke();
+  } else if(type==='concave'){
+    ctx.strokeStyle='rgba(56,189,248,0.8)';
+    ctx.beginPath();
+    for(let x=-80;x<=80;x+=2){
+      const y=x*x/80;
+      if(x===-80) ctx.moveTo(mx+x,my+y);
+      else ctx.lineTo(mx+x,my+y);
+    }
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle='rgba(245,158,11,0.8)';
+    ctx.beginPath();
+    for(let x=-80;x<=80;x+=2){ const y=-x*x/80+40; if(x===-80)ctx.moveTo(mx+x,my+y);else ctx.lineTo(mx+x,my+y); }
+    ctx.stroke();
+  }
+
+  // Normal
+  ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(mx,my-120); ctx.lineTo(mx,my+50); ctx.stroke();
+  ctx.setLineDash([]);
+
+  const r=ang*Math.PI/180;
+  // Incident ray
+  const ix=mx-Math.sin(r)*130, iy=my-Math.cos(r)*130;
+  drawRay(ctx,ix,iy,mx,my,'#38bdf8');
+  // Reflected ray
+  const rx=mx+Math.sin(r)*130, ry=my-Math.cos(r)*130;
+  drawRay(ctx,mx,my,rx,ry,'#34d399');
+
+  // Labels
+  ctx.fillStyle='#38bdf8'; ctx.font='12px Noto Sans SC'; ctx.textAlign='center';
+  ctx.fillText('入射角 '+ang+'°',ix-30,iy+15);
+  ctx.fillStyle='#34d399';
+  ctx.fillText('反射角 '+ang+'°',rx+30,ry+15);
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='11px Noto Sans SC';
+  ctx.fillText('法线',mx+8,my-110);
+}
+function drawRay(ctx,x1,y1,x2,y2,color){
+  ctx.strokeStyle=color; ctx.lineWidth=2;
+  ctx.shadowColor=color; ctx.shadowBlur=8;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  // Arrow
+  const ang=Math.atan2(y2-y1,x2-x1);
+  const mx=(x1+x2)/2, my=(y1+y2)/2;
+  ctx.beginPath();
+  ctx.moveTo(mx+Math.cos(ang)*8-Math.cos(ang+Math.PI/2)*4,my+Math.sin(ang)*8-Math.sin(ang+Math.PI/2)*4);
+  ctx.lineTo(mx+Math.cos(ang)*8+Math.cos(ang+Math.PI/2)*4,my+Math.sin(ang)*8+Math.sin(ang+Math.PI/2)*4);
+  ctx.lineTo(mx+Math.cos(ang)*16,my+Math.sin(ang)*16);
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill();
+  ctx.shadowBlur=0;
+}
+
+// ============================================================
+// OPTICS - REFRACTION
+// ============================================================
+function drawRefract(){
+  const ctx=getCtx('cvRefract');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const ang1=parseFloat(document.getElementById('slRefractAngle').value);
+  const n2=parseFloat(document.getElementById('selMedium').value);
+  const n1=1.0;
+  document.getElementById('lblRefractAngle').textContent=ang1;
+  const ang2=Math.asin(n1*Math.sin(ang1*Math.PI/180)/n2)*180/Math.PI;
+  document.getElementById('refractInfo').textContent='折射角: '+ang2.toFixed(1)+'°';
+  ctx.clearRect(0,0,W,H);
+  const my=H/2;
+  // Media
+  ctx.fillStyle='rgba(56,189,248,0.04)';
+  ctx.fillRect(0,my,W,H-my);
+  ctx.strokeStyle='rgba(56,189,248,0.3)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,my); ctx.lineTo(W,my); ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.2)'; ctx.font='11px Noto Sans SC'; ctx.textAlign='left';
+  ctx.fillText('空气 n=1.0',8,my-8);
+  ctx.fillText(document.getElementById('selMedium').options[document.getElementById('selMedium').selectedIndex].text,8,my+16);
+  // Normal
+  ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(W/2,my-120); ctx.lineTo(W/2,my+120); ctx.stroke();
+  ctx.setLineDash([]);
+  const r1=ang1*Math.PI/180, r2=ang2*Math.PI/180;
+  const ox=W/2;
+  drawRay(ctx, ox-Math.sin(r1)*120, my-Math.cos(r1)*120, ox, my, '#38bdf8');
+  drawRay(ctx, ox, my, ox+Math.sin(r2)*120, my+Math.cos(r2)*120, '#f59e0b');
+  ctx.fillStyle='#38bdf8'; ctx.font='11px Noto Sans SC'; ctx.textAlign='left';
+  ctx.fillText('θ₁='+ang1+'°', ox-Math.sin(r1)*60+8, my-Math.cos(r1)*60);
+  ctx.fillStyle='#f59e0b';
+  ctx.fillText('θ₂='+ang2.toFixed(1)+'°', ox+Math.sin(r2)*60+4, my+Math.cos(r2)*60);
+}
+
+// ============================================================
+// OPTICS - LENS
+// ============================================================
+function drawLens(){
+  const ctx=getCtx('cvLens');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  const u=parseFloat(document.getElementById('slU').value);
+  const f=parseFloat(document.getElementById('slF').value);
+  document.getElementById('lblU').textContent=u;
+  document.getElementById('lblF').textContent=f;
+  ctx.clearRect(0,0,W,H);
+  const scale=W/(u*3+20);
+  const ox=W/2, oy=H/2;
+  // Optical axis
+  ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+  // Lens
+  ctx.strokeStyle='rgba(56,189,248,0.7)'; ctx.lineWidth=3;
+  ctx.beginPath();
+  for(let y=-H/2+20;y<=H/2-20;y+=2){
+    const x=12*(1-(y/(H/2-20))**2);
+    if(y===-H/2+20) ctx.moveTo(ox+x,oy+y); else ctx.lineTo(ox+x,oy+y);
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  for(let y=-H/2+20;y<=H/2-20;y+=2){
+    const x=-12*(1-(y/(H/2-20))**2);
+    if(y===-H/2+20) ctx.moveTo(ox+x,oy+y); else ctx.lineTo(ox+x,oy+y);
+  }
+  ctx.stroke();
+  // Focal points
+  const fpx=f*scale;
+  ctx.fillStyle='#f59e0b'; ctx.font='11px Noto Sans SC'; ctx.textAlign='center';
+  ctx.beginPath(); ctx.arc(ox+fpx,oy,5,0,Math.PI*2); ctx.fill();
+  ctx.fillText('F',ox+fpx,oy+16);
+  ctx.beginPath(); ctx.arc(ox-fpx,oy,5,0,Math.PI*2); ctx.fill();
+  ctx.fillText('F',ox-fpx,oy+16);
+  // Object
+  const ux=u*scale;
+  ctx.strokeStyle='#f87171'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(ox-ux,oy); ctx.lineTo(ox-ux,oy-50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox-ux,oy-50); ctx.lineTo(ox-ux+10,oy-40); ctx.lineTo(ox-ux-10,oy-40); ctx.closePath();
+  ctx.fillStyle='#f87171'; ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.fillText('物体',ox-ux,oy+14);
+  // Image calculation
+  let infoStr='';
+  if(u===f){ infoStr='物在焦点 | 不成像'; }
+  else {
+    const vReal = u*f/(u-f);
+    const m=Math.abs(vReal/u);
+    const vx=Math.abs(vReal)*scale;
+    const imgH=50*m*(vReal>0?1:0.7);
+    let classText='';
+    if(u>2*f) classText='倒立缩小实像';
+    else if(Math.abs(u-2*f)<0.001) classText='倒立等大实像';
+    else if(u>f) classText='倒立放大实像';
+    else classText='正立放大虚像';
+    if(vReal>0){
+      infoStr=classText+' | v='+vReal.toFixed(1)+'cm | m='+m.toFixed(2)+'x';
+      ctx.strokeStyle='#34d399'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(ox+vx,oy); ctx.lineTo(ox+vx,oy+imgH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox+vx,oy+imgH); ctx.lineTo(ox+vx+8,oy+imgH-10); ctx.lineTo(ox+vx-8,oy+imgH-10); ctx.closePath();
+      ctx.fillStyle='#34d399'; ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font='11px Noto Sans SC'; ctx.textAlign='center';
+      ctx.fillText('实像',ox+vx,oy+imgH+14);
+    } else {
+      infoStr=classText+' | v='+vReal.toFixed(1)+'cm | m='+m.toFixed(2)+'x';
+      ctx.setLineDash([4,4]);
+      ctx.strokeStyle='rgba(52,211,153,0.5)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(ox+vx,oy); ctx.lineTo(ox+vx,oy-imgH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font='11px Noto Sans SC'; ctx.textAlign='center';
+      ctx.fillText('虚像',ox+vx,oy-imgH-6);
+    }
+    // rays
+    ctx.setLineDash([2,3]); ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(56,189,248,0.4)';
+    ctx.beginPath(); ctx.moveTo(ox-ux,oy-50); ctx.lineTo(ox,oy-50); ctx.lineTo(vReal>0?ox+vx:ox-40,vReal>0?oy+imgH:oy-imgH*0.5); ctx.stroke();
+    ctx.strokeStyle='rgba(245,158,11,0.4)';
+    ctx.beginPath(); ctx.moveTo(ox-ux,oy-50); ctx.lineTo(ox-fpx,oy-50); ctx.lineTo(ox,oy); ctx.lineTo(vReal>0?ox+vx:ox-40,vReal>0?oy+imgH:oy-imgH*0.5); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  document.getElementById('lensInfo').textContent=infoStr;
+}
+
+// ============================================================
+// CIRCUIT - SERIES
+// ============================================================
+function drawSeries(){
+  const U=parseFloat(document.getElementById('slSeriesU').value);
+  const R1=parseFloat(document.getElementById('slR1').value);
+  const R2=parseFloat(document.getElementById('slR2').value);
+  document.getElementById('lblSeriesU').textContent=U;
+  document.getElementById('lblR1').textContent=R1;
+  document.getElementById('lblR2').textContent=R2;
+  const I=(U/(R1+R2));
+  document.getElementById('seriesInfo').textContent='I='+I.toFixed(2)+'A | U₁='+( I*R1).toFixed(1)+'V | U₂='+(I*R2).toFixed(1)+'V';
+  const ctx=getCtx('cvSeries');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  drawCircuitBase(ctx,W,H,'series',U,R1,R2,I);
+}
+function drawParallel(){
+  const U=parseFloat(document.getElementById('slParaU').value);
+  const R1=parseFloat(document.getElementById('slPR1').value);
+  const R2=parseFloat(document.getElementById('slPR2').value);
+  document.getElementById('lblParaU').textContent=U;
+  document.getElementById('lblPR1').textContent=R1;
+  document.getElementById('lblPR2').textContent=R2;
+  const I1=U/R1, I2=U/R2;
+  document.getElementById('paraInfo').textContent='I总='+(I1+I2).toFixed(2)+'A | I₁='+I1.toFixed(2)+'A | I₂='+I2.toFixed(2)+'A';
+  const ctx=getCtx('cvParallel');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  drawCircuitBase(ctx,W,H,'parallel',U,R1,R2,I1+I2,I1,I2);
+}
+
+function drawRheostat(){
+  const U=parseFloat(document.getElementById('slRheoU').value);
+  const rheoR=parseFloat(document.getElementById('slRheoR').value);
+  const bulbR=4;
+  const I=U/(bulbR+rheoR);
+  const brightness=I>0.9 ? '较亮' : I>0.45 ? '中等' : '较暗';
+  document.getElementById('lblRheoU').textContent=U;
+  document.getElementById('lblRheoR').textContent=rheoR;
+  document.getElementById('rheoInfo').textContent='I = '+I.toFixed(2)+' A | 亮度'+brightness;
+
+  const ctx=getCtx('cvRheostat');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const lx=56, rx=W-56, ty=72, by=H-58;
+  ctx.strokeStyle='rgba(56,189,248,0.62)';
+  ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(lx, ty);
+  ctx.lineTo(lx+70, ty);
+  ctx.moveTo(lx+190, ty);
+  ctx.lineTo(rx, ty);
+  ctx.lineTo(rx, by);
+  ctx.lineTo(lx, by);
+  ctx.lineTo(lx, ty);
+  ctx.stroke();
+
+  drawBattery(ctx, lx, (ty+by)/2, U);
+  drawVariableResistor(ctx, lx+70, ty, rheoR, document.getElementById('slRheoR'));
+  drawBulb(ctx, rx-20, ty+(by-ty)/2, Math.min(1, I/1.2));
+  drawMeter(ctx, W*0.52, by, 'A', I.toFixed(2));
+  ctx.fillStyle='rgba(255,255,255,0.55)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('滑片右移，接入电阻增大，电流减小。', 18, 24);
+}
+
+function drawCircuitState(){
+  const U=parseFloat(document.getElementById('slStateU').value);
+  const state=document.getElementById('selCircuitState').value;
+  document.getElementById('lblStateU').textContent=U;
+  const ctx=getCtx('cvCircuitState');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const lx=58, rx=W-58, ty=72, by=H-58;
+  ctx.strokeStyle='rgba(56,189,248,0.62)';
+  ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(lx, ty);
+  ctx.lineTo(lx+78, ty);
+  ctx.moveTo(rx, ty);
+  ctx.lineTo(rx, by);
+  ctx.lineTo(lx, by);
+  ctx.lineTo(lx, ty);
+  ctx.stroke();
+
+  drawBattery(ctx, lx, (ty+by)/2, U);
+  let info='通路 | 灯泡发光';
+  if(state==='closed'){
+    ctx.beginPath();
+    ctx.moveTo(lx+128, ty);
+    ctx.lineTo(rx, ty);
+    ctx.stroke();
+    drawSwitch(ctx, lx+78, ty, true);
+    drawBulb(ctx, rx-20, ty+(by-ty)/2, Math.min(1, U/8));
+  } else if(state==='open'){
+    ctx.beginPath();
+    ctx.moveTo(lx+128, ty);
+    ctx.lineTo(rx, ty);
+    ctx.strokeStyle='rgba(56,189,248,0.2)';
+    ctx.stroke();
+    drawSwitch(ctx, lx+78, ty, false);
+    drawBulb(ctx, rx-20, ty+(by-ty)/2, 0.05);
+    info='断路 | 无电流通过';
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(lx+128, ty);
+    ctx.lineTo(rx, ty);
+    ctx.stroke();
+    drawSwitch(ctx, lx+78, ty, true);
+    drawBulb(ctx, rx-20, ty+(by-ty)/2, 0.04);
+    ctx.strokeStyle='rgba(248,113,113,0.85)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(lx+152, ty-16);
+    ctx.lineTo(rx-58, ty-16);
+    ctx.lineTo(rx-58, by-36);
+    ctx.lineTo(lx+152, by-36);
+    ctx.stroke();
+    ctx.fillStyle='rgba(248,113,113,0.72)';
+    ctx.font='11px Noto Sans SC';
+    ctx.textAlign='center';
+    ctx.fillText('电流绕过灯泡', W/2, ty-24);
+    info='短路 | 电流过大，危险';
+  }
+  ctx.fillStyle='rgba(255,255,255,0.55)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('通路、断路、短路是初中电路判定基础。', 18, 24);
+  document.getElementById('circuitStateInfo').textContent=info;
+}
+
+function drawSafetyWire(){
+  const mode=document.getElementById('selSafetyMode').value;
+  const ctx=getCtx('cvSafetyWire');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const socketX=82, socketY=H/2;
+  const boxX=W-132, boxY=H/2-42, boxW=88, boxH=84;
+
+  ctx.fillStyle='rgba(255,255,255,0.04)';
+  ctx.beginPath();
+  ctx.roundRect(socketX-28, socketY-44, 56, 88, 16);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.25)';
+  ctx.lineWidth=2;
+  ctx.stroke();
+  [[0,-18],[0,0],[0,18]].forEach(([dx,dy],i)=>{
+    ctx.beginPath();
+    ctx.arc(socketX+dx, socketY+dy, i===1?5:4, 0, Math.PI*2);
+    ctx.fillStyle=i===0?'#38bdf8':i===1?'#22c55e':'#60a5fa';
+    ctx.fill();
+  });
+
+  const liveY=socketY-18, groundY=socketY, neutralY=socketY+18;
+  const wireEndX=boxX;
+  drawWire(ctx, socketX+4, liveY, wireEndX, boxY+18, '#f87171');
+  drawWire(ctx, socketX+4, neutralY, wireEndX, boxY+boxH-18, '#60a5fa');
+  drawWire(ctx, socketX+4, groundY, wireEndX-18, boxY+boxH+34, '#22c55e');
+
+  ctx.fillStyle='rgba(255,255,255,0.06)';
+  ctx.beginPath();
+  ctx.roundRect(boxX, boxY, boxW, boxH, 12);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.22)';
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.7)';
+  ctx.font='12px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText('金属外壳', boxX+boxW/2, boxY+boxH/2+4);
+
+  drawGroundSymbol(ctx, wireEndX-18, boxY+boxH+34);
+  ctx.fillStyle='#f87171';
+  ctx.textAlign='left';
+  ctx.fillText('L 火线', 18, 24);
+  ctx.fillStyle='#60a5fa';
+  ctx.fillText('N 零线', 18, 44);
+  ctx.fillStyle='#22c55e';
+  ctx.fillText('PE 地线', 18, 64);
+
+  let info='正常 | 地线待命';
+  if(mode==='normal'){
+    ctx.strokeStyle='rgba(34,197,94,0.3)';
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(wireEndX-18, boxY+boxH+34);
+    ctx.lineTo(boxX+18, boxY+boxH-6);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if(mode==='leak-safe'){
+    ctx.strokeStyle='rgba(248,113,113,0.85)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(boxX+boxW, boxY+boxH/2);
+    ctx.lineTo(boxX+boxW+20, boxY+boxH/2);
+    ctx.lineTo(boxX+boxW+20, boxY+boxH+26);
+    ctx.lineTo(wireEndX-18, boxY+boxH+26);
+    ctx.stroke();
+    ctx.strokeStyle='rgba(34,197,94,0.85)';
+    ctx.beginPath();
+    ctx.moveTo(boxX+boxW-8, boxY+boxH-6);
+    ctx.lineTo(wireEndX-18, boxY+boxH+26);
+    ctx.lineTo(wireEndX-18, boxY+boxH+34);
+    ctx.stroke();
+    ctx.fillStyle='rgba(34,197,94,0.8)';
+    ctx.fillText('漏电流经地线导走', boxX-18, boxY+boxH+56);
+    info='漏电但安全 | 地线导流';
+  } else {
+    ctx.strokeStyle='rgba(248,113,113,0.85)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(boxX+boxW, boxY+boxH/2);
+    ctx.lineTo(boxX+boxW+22, boxY+boxH/2);
+    ctx.stroke();
+    ctx.fillStyle='rgba(248,113,113,0.85)';
+    ctx.font='bold 12px Noto Sans SC';
+    ctx.fillText('危险外壳带电', boxX-6, boxY+boxH+54);
+    ctx.strokeStyle='rgba(34,197,94,0.18)';
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(wireEndX-18, boxY+boxH+34);
+    ctx.lineTo(boxX+18, boxY+boxH-6);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    info='漏电有风险 | 缺少地线保护';
+  }
+  document.getElementById('safetyInfo').textContent=info;
+}
+function drawFuse(){
+  const current=parseFloat(document.getElementById('slFuseCurrent').value);
+  const rating=parseFloat(document.getElementById('selFuseRating').value);
+  document.getElementById('lblFuseCurrent').textContent=current;
+  const blown=current>rating*1.1;
+  document.getElementById('fuseInfo').textContent=blown?'熔断 | 电流过大':'正常 | 未熔断';
+
+  const ctx=getCtx('cvFuse');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const lx=56, rx=W-56, ty=76, by=H-58;
+  ctx.strokeStyle='rgba(56,189,248,0.62)';
+  ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(lx, ty);
+  ctx.lineTo(lx+82, ty);
+  ctx.moveTo(lx+178, ty);
+  ctx.lineTo(rx, ty);
+  ctx.lineTo(rx, by);
+  ctx.lineTo(lx, by);
+  ctx.lineTo(lx, ty);
+  ctx.stroke();
+
+  drawBattery(ctx, lx, (ty+by)/2, 220);
+  ctx.fillStyle='rgba(255,255,255,0.06)';
+  ctx.beginPath();
+  ctx.roundRect(lx+82, ty-15, 96, 30, 8);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.25)';
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.75)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText('保险丝', lx+130, ty-22);
+
+  if(blown){
+    ctx.strokeStyle='rgba(248,113,113,0.95)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(lx+98, ty);
+    ctx.lineTo(lx+122, ty-8);
+    ctx.moveTo(lx+138, ty+8);
+    ctx.lineTo(lx+162, ty);
+    ctx.stroke();
+    ctx.fillStyle='rgba(248,113,113,0.8)';
+    ctx.font='12px Noto Sans SC';
+    ctx.fillText('已熔断', lx+130, ty+34);
+  } else {
+    ctx.strokeStyle='rgba(245,158,11,0.95)';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(lx+98, ty);
+    ctx.lineTo(lx+162, ty);
+    ctx.stroke();
+    ctx.fillStyle='rgba(245,158,11,0.8)';
+    ctx.font='12px Noto Sans SC';
+    ctx.fillText('导通', lx+130, ty+34);
+  }
+
+  ctx.fillStyle='rgba(255,255,255,0.05)';
+  ctx.beginPath();
+  ctx.roundRect(rx-72, ty+32, 40, 54, 8);
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.2)';
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.72)';
+  ctx.font='11px Noto Sans SC';
+  ctx.fillText('家庭负载', rx-52, ty+102);
+  drawBulb(ctx, rx-52, ty+58, blown?0.04:Math.min(1,current/8));
+  ctx.fillStyle='rgba(255,255,255,0.55)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='left';
+  ctx.fillText('当前电流 '+current.toFixed(1)+'A / 额定 '+rating.toFixed(1)+'A', 18, 24);
+}
+function drawWire(ctx, x1, y1, x2, y2, color){
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo((x1+x2)/2, y1);
+  ctx.lineTo((x1+x2)/2, y2);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+}
+function drawGroundSymbol(ctx, x, y){
+  ctx.strokeStyle='rgba(34,197,94,0.9)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(x, y-10);
+  ctx.lineTo(x, y+2);
+  ctx.stroke();
+  [0,1,2].forEach(i=>{
+    const width=16-i*5;
+    ctx.beginPath();
+    ctx.moveTo(x-width/2, y+2+i*5);
+    ctx.lineTo(x+width/2, y+2+i*5);
+    ctx.stroke();
+  });
+}
+
+function drawCircuitBase(ctx,W,H,type,U,R1,R2,I,I1,I2){
+  const bright=Math.min(1,I/2);
+  // Wire color based on current
+  const wireColor=`rgba(56,189,248,0.6)`;
+
+  ctx.strokeStyle=wireColor; ctx.lineWidth=2.5;
+  ctx.font='12px Noto Sans SC'; ctx.textAlign='center';
+
+  if(type==='series'){
+    // Simple loop: battery left, R1 top, R2 top, wire bottom
+    const lx=60, rx=W-60, ty=80, by=H-60;
+    // Wires
+    ctx.strokeStyle=wireColor;
+    ctx.beginPath();
+    ctx.moveTo(lx,ty); ctx.lineTo(lx+80,ty); // top-left to R1
+    ctx.moveTo(lx+80+60,ty); ctx.lineTo(lx+170,ty); // R1 to R2
+    ctx.moveTo(lx+170+60,ty); ctx.lineTo(rx,ty); // R2 to top-right
+    ctx.moveTo(rx,ty); ctx.lineTo(rx,by); // right side
+    ctx.moveTo(lx,by); ctx.lineTo(rx,by); // bottom
+    ctx.moveTo(lx,ty); ctx.lineTo(lx,by); // left
+    ctx.stroke();
+    // Battery
+    drawBattery(ctx,lx,ty+(by-ty)/2,U);
+    // Resistors
+    drawResistor(ctx,lx+80,ty,R1,'R₁',I*R1);
+    drawResistor(ctx,lx+170,ty,R2,'R₂',I*R2);
+    // Current label
+    ctx.fillStyle='rgba(52,211,153,0.8)'; ctx.font='11px Noto Sans SC';
+    ctx.fillText('I='+I.toFixed(2)+'A →',W/2,by-10);
+    // Bulb brightness (animated dot)
+    drawBulb(ctx,rx-20,ty+(by-ty)/2,bright);
+  } else {
+    const lx=50, rx=W-50, ty=60, my=H/2, by=H-50;
+    ctx.strokeStyle=wireColor;
+    ctx.beginPath();
+    // outer frame
+    ctx.moveTo(lx,ty); ctx.lineTo(rx,ty);
+    ctx.moveTo(lx,by); ctx.lineTo(rx,by);
+    ctx.moveTo(lx,ty); ctx.lineTo(lx,by);
+    ctx.moveTo(rx,ty); ctx.lineTo(rx,by);
+    // parallel branch dividers
+    ctx.moveTo(W*0.45,ty); ctx.lineTo(W*0.45,by);
+    ctx.stroke();
+    drawBattery(ctx,lx,my,U);
+    drawResistor(ctx,W*0.6,(ty+my)/2-10,R1,'R₁',U);
+    drawResistor(ctx,W*0.6,(my+by)/2-10,R2,'R₂',U);
+    drawBulb(ctx,rx-20,my,Math.min(1,(I1+I2)/3));
+    ctx.fillStyle='rgba(56,189,248,0.6)'; ctx.font='11px Noto Sans SC';
+    ctx.fillText('I₁='+I1.toFixed(2)+'A',(W*0.45+rx)/2,(ty+my)/2-10);
+    ctx.fillText('I₂='+I2.toFixed(2)+'A',(W*0.45+rx)/2,(my+by)/2-10);
+  }
+}
+function drawBattery(ctx,x,y,U){
+  ctx.save();
+  ctx.translate(x,y);
+  // Battery body
+  ctx.fillStyle='#1a2235'; ctx.fillRect(-8,-30,16,60);
+  ctx.strokeStyle='rgba(52,211,153,0.8)'; ctx.lineWidth=2;
+  ctx.strokeRect(-8,-30,16,60);
+  // Cells
+  for(let i=-20;i<=20;i+=10){
+    ctx.strokeStyle= i<0 ?'rgba(52,211,153,0.9)':'rgba(248,113,113,0.9)';
+    ctx.lineWidth= i===0?3:1;
+    ctx.beginPath(); ctx.moveTo(-8,i); ctx.lineTo(8,i); ctx.stroke();
+  }
+  ctx.fillStyle='#34d399'; ctx.font='bold 11px Noto Sans SC'; ctx.textAlign='center';
+  ctx.fillText(U+'V',0,50);
+  ctx.restore();
+}
+function drawResistor(ctx,x,y,R,label,volt){
+  ctx.save(); ctx.translate(x,y);
+  ctx.fillStyle='#1a2235';
+  ctx.fillRect(0,-12,60,24);
+  ctx.strokeStyle='rgba(245,158,11,0.7)'; ctx.lineWidth=1.5;
+  // Zigzag
+  ctx.beginPath(); ctx.moveTo(0,0);
+  for(let i=0;i<6;i++){
+    ctx.lineTo(5+i*8, i%2===0?-9:9);
+  }
+  ctx.lineTo(60,0); ctx.stroke();
+  ctx.fillStyle='#f59e0b'; ctx.font='11px Noto Sans SC'; ctx.textAlign='center';
+  ctx.fillText(label+' '+R+'Ω',30,-18);
+  if(volt) ctx.fillText(volt.toFixed(1)+'V',30,22);
+  ctx.restore();
+}
+function drawVariableResistor(ctx,x,y,R,sliderEl){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.fillStyle='#1a2235';
+  ctx.fillRect(0,-12,120,24);
+  ctx.strokeStyle='rgba(52,211,153,0.8)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  for(let i=0;i<12;i++){
+    ctx.lineTo(5+i*9, i%2===0?-8:8);
+  }
+  ctx.lineTo(120,0);
+  ctx.stroke();
+  const ratio=(parseFloat(sliderEl.value)-parseFloat(sliderEl.min)) / (parseFloat(sliderEl.max)-parseFloat(sliderEl.min));
+  const knobX=12+ratio*96;
+  ctx.strokeStyle='rgba(255,255,255,0.65)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(knobX,-26);
+  ctx.lineTo(knobX,-4);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(knobX-12,-26);
+  ctx.lineTo(knobX+12,-26);
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.85)';
+  ctx.font='11px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText('变阻器 '+R+'Ω',60,-34);
+  ctx.restore();
+}
+function drawSwitch(ctx,x,y,closed){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.strokeStyle='rgba(255,255,255,0.75)';
+  ctx.lineWidth=2.2;
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(18,0);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0,0,3,0,Math.PI*2);
+  ctx.arc(46,0,3,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,0.85)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(18,0);
+  if(closed) ctx.lineTo(46,0);
+  else ctx.lineTo(42,-14);
+  ctx.stroke();
+  ctx.restore();
+}
+function drawBulb(ctx,x,y,bright){
+  ctx.save(); ctx.translate(x,y);
+  const glow=ctx.createRadialGradient(0,0,2,0,0,24);
+  glow.addColorStop(0,`rgba(255,235,150,${bright*0.9})`);
+  glow.addColorStop(1,'transparent');
+  ctx.fillStyle=glow;
+  ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle=`rgba(255,220,100,${0.3+bright*0.7})`; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(0,0,14,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,14,Math.PI*0.7,Math.PI*0.3,false);
+  ctx.fillStyle=`rgba(255,220,100,${bright})`; ctx.fill();
+  ctx.restore();
+}
+function drawMeter(ctx,x,y,label,value){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.strokeStyle='rgba(255,255,255,0.45)';
+  ctx.lineWidth=2;
+  ctx.fillStyle='rgba(15,23,42,0.92)';
+  ctx.beginPath();
+  ctx.arc(0,0,18,0,Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.85)';
+  ctx.font='bold 11px Noto Sans SC';
+  ctx.textAlign='center';
+  ctx.fillText(label,0,4);
+  ctx.font='10px Noto Sans SC';
+  ctx.fillText(value+'A',0,34);
+  ctx.restore();
+}
+
+// ============================================================
+// THERMAL - HEAT CONDUCTION
+// ============================================================
+let heatAnim=null, heatRunning=false, heatTemp=25;
+function updateHeatLabel(){
+  document.getElementById('lblHeatTemp').textContent=document.getElementById('slHeatTemp').value;
+  if(!heatRunning) drawHeat(heatTemp, parseFloat(document.getElementById('slHeatTemp').value));
+}
+function toggleHeat(){
+  if(heatRunning){ heatRunning=false; document.getElementById('btnHeat').textContent='▶ 加热'; cancelAnimationFrame(heatAnim); return; }
+  heatRunning=true; document.getElementById('btnHeat').textContent='⏸ 暂停';
+  const target=parseFloat(document.getElementById('slHeatTemp').value);
+  function step(){
+    if(!heatRunning) return;
+    heatTemp += (target - heatTemp)*0.02;
+    document.getElementById('heatInfo').textContent='当前温度: '+heatTemp.toFixed(1)+'°C';
+    drawHeat(heatTemp, target);
+    heatAnim=requestAnimationFrame(step);
+  }
+  step();
+}
+function resetHeat(){
+  heatRunning=false; cancelAnimationFrame(heatAnim);
+  document.getElementById('btnHeat').textContent='▶ 加热';
+  heatTemp=25;
+  document.getElementById('heatInfo').textContent='当前温度: 25°C';
+  drawHeat(25, parseFloat(document.getElementById('slHeatTemp').value));
+}
+function drawHeat(temp, maxTemp){
+  const ctx=getCtx('cvHeat');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const rodX=40, rodY=H/2-15, rodW=W-80, rodH=30;
+  const t=Math.max(0,Math.min(1,(temp-25)/Math.max(1,maxTemp-25)));
+  const grad=ctx.createLinearGradient(rodX,0,rodX+rodW,0);
+  grad.addColorStop(0,`hsl(${220-t*50},70%,45%)`);
+  grad.addColorStop(0.5,`hsl(${180-t*130},80%,${40+t*20}%)`);
+  grad.addColorStop(1,`hsl(${20+t*10},90%,${50+t*10}%)`);
+  ctx.fillStyle=grad;
+  ctx.beginPath(); ctx.roundRect(rodX,rodY,rodW,rodH,6); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(rodX,rodY,rodW,rodH,6); ctx.stroke();
+  if(t>0.02){
+    const fx=rodX+rodW, fy=H/2;
+    for(let i=0;i<5;i++){
+      const off=i*3-6, ht=15+Math.random()*20*t;
+      const fg=ctx.createLinearGradient(fx,fy,fx,fy-ht);
+      fg.addColorStop(0,'rgba(248,113,113,0.9)'); fg.addColorStop(1,'rgba(251,191,36,0)');
+      ctx.fillStyle=fg;
+      ctx.beginPath(); ctx.ellipse(fx+off,fy-ht/2,4,ht/2,0,0,Math.PI*2); ctx.fill();
+    }
+  }
+  const np=Math.floor(t*15);
+  for(let i=0;i<np;i++){
+    const px=rodX+Math.random()*rodW, py=rodY+Math.random()*rodH;
+    ctx.beginPath(); ctx.arc(px,py,1+Math.random()*2,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,${80+Math.random()*175},30,${0.3+Math.random()*0.5})`; ctx.fill();
+  }
+  ctx.fillStyle='rgba(255,255,255,0.35)'; ctx.font='10px Noto Sans SC'; ctx.textAlign='center';
+  ctx.fillText('冷端 25°C', rodX+28, rodY-8);
+  ctx.fillText('热端 '+maxTemp+'°C', rodX+rodW-20, rodY-8);
+  ctx.strokeStyle=`rgba(248,113,113,${t*0.7})`; ctx.lineWidth=1.5; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(rodX+rodW-20,H/2+28); ctx.lineTo(rodX+20,H/2+28); ctx.stroke();
+  ctx.setLineDash([]);
+  if(t>0.05){ ctx.fillStyle=`rgba(248,113,113,${t*0.9})`; ctx.fillText('← 热流方向', rodX+rodW/2, H/2+42); }
+}
+
+// ============================================================
+// THERMAL - SOUND WAVE
+// ============================================================
+let soundAnim=null, soundRunning=false, soundPhase=0;
+function updateSoundLabel(){
+  const f=parseFloat(document.getElementById('slFreq').value);
+  document.getElementById('lblFreq').textContent=f;
+  document.getElementById('lblAmp').textContent=document.getElementById('slAmp').value;
+  document.getElementById('soundInfo').textContent='λ = '+(340/f).toFixed(0)+' m';
+  if(!soundRunning) drawSound(soundPhase);
+}
+function toggleSound(){
+  if(soundRunning){ soundRunning=false; cancelAnimationFrame(soundAnim); document.getElementById('btnSound').textContent='▶ 播放'; return; }
+  soundRunning=true; document.getElementById('btnSound').textContent='⏸ 暂停';
+  function step(){ if(!soundRunning) return; soundPhase+=0.08; drawSound(soundPhase); soundAnim=requestAnimationFrame(step); }
+  step();
+}
+function drawSound(phase){
+  const ctx=getCtx('cvSound');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const f=parseFloat(document.getElementById('slFreq').value);
+  const amp=parseFloat(document.getElementById('slAmp').value);
+  const mid=H/2;
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,mid); ctx.lineTo(W,mid); ctx.stroke();
+  const wg=ctx.createLinearGradient(0,0,W,0);
+  wg.addColorStop(0,'rgba(167,139,250,0.15)'); wg.addColorStop(0.5,'rgba(167,139,250,0.9)'); wg.addColorStop(1,'rgba(167,139,250,0.15)');
+  ctx.strokeStyle=wg; ctx.lineWidth=2.5; ctx.shadowColor='#a78bfa'; ctx.shadowBlur=10;
+  ctx.beginPath();
+  for(let x=0;x<W;x++){
+    const y=mid+amp*Math.sin(2*Math.PI*f*x/(W/3)-phase);
+    x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke(); ctx.shadowBlur=0;
+  ctx.beginPath();
+  for(let x=0;x<W;x++){ const y=mid+amp*Math.sin(2*Math.PI*f*x/(W/3)-phase); x===0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+  ctx.lineTo(W,mid); ctx.lineTo(0,mid); ctx.closePath();
+  ctx.fillStyle='rgba(167,139,250,0.06)'; ctx.fill();
+  const sp=W/(f*3);
+  for(let x=((phase/(2*Math.PI))*sp)%sp; x<W; x+=sp){
+    ctx.beginPath(); ctx.arc(x,mid,3,0,Math.PI*2);
+    ctx.fillStyle='rgba(167,139,250,0.6)'; ctx.fill();
+  }
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='10px Noto Sans SC'; ctx.textAlign='left';
+  ctx.fillText('f = '+f+' Hz', 10, 20);
+  ctx.fillText('λ ≈ '+(340/f).toFixed(0)+' m  |  v = 340 m/s', 10, 34);
+}
+
+// ============================================================
+// THERMAL - THERMOMETER
+// ============================================================
+function drawThermo(){
+  const temp=parseFloat(document.getElementById('slThermo').value);
+  document.getElementById('lblThermo').textContent=temp;
+  let state='液态水';
+  if(temp<0) state='固态冰';
+  else if(temp===0) state='熔点 (冰水共存)';
+  else if(temp<100) state='液态水';
+  else if(temp===100) state='沸点 (汽化中)';
+  else state='水蒸气';
+  document.getElementById('thermoState').textContent=state;
+  const ctx=getCtx('cvThermo');
+  const W=ctx.canvas.width, H=ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const tx=W/2-30, ty=H-60, bh=H-120, bw=14, bulbR=22;
+  const t=Math.max(0,Math.min(1,(temp+20)/150));
+  const hue=Math.max(0,220-t*220);
+  ctx.fillStyle='rgba(255,255,255,0.06)';
+  ctx.beginPath(); ctx.roundRect(tx-bw/2,ty-bh,bw,bh,bw/2); ctx.fill();
+  const mercH=bh*t;
+  const mg=ctx.createLinearGradient(0,ty,0,ty-mercH);
+  mg.addColorStop(0,`hsl(${hue},90%,45%)`); mg.addColorStop(1,`hsl(${hue},90%,65%)`);
+  ctx.fillStyle=mg;
+  ctx.beginPath(); ctx.roundRect(tx-bw/2+2,ty-mercH,bw-4,mercH,2); ctx.fill();
+  const bg=ctx.createRadialGradient(tx-5,ty+6,2,tx,ty+bulbR/2,bulbR);
+  bg.addColorStop(0,`hsl(${hue},90%,80%)`); bg.addColorStop(1,`hsl(${hue},90%,40%)`);
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(tx,ty+bulbR/2,bulbR,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=1;
+  ctx.fillStyle='rgba(255,255,255,0.45)'; ctx.font='10px Noto Sans SC'; ctx.textAlign='left';
+  [-20,0,20,40,60,80,100,120,130].forEach(m=>{
+    const my=ty-bh*((m+20)/150);
+    ctx.beginPath(); ctx.moveTo(tx+bw/2,my); ctx.lineTo(tx+bw/2+8,my); ctx.stroke();
+    ctx.fillText(m+'°',tx+bw/2+11,my+4);
+  });
+  ctx.setLineDash([3,3]);
+  ctx.strokeStyle='rgba(56,189,248,0.4)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(tx-bw/2-2,ty-bh*(20/150)); ctx.lineTo(tx+bw/2+38,ty-bh*(20/150)); ctx.stroke();
+  ctx.strokeStyle='rgba(248,113,113,0.4)';
+  ctx.beginPath(); ctx.moveTo(tx-bw/2-2,ty-bh*(120/150)); ctx.lineTo(tx+bw/2+38,ty-bh*(120/150)); ctx.stroke();
+  ctx.setLineDash([]);
+  const descX=tx+bw/2+55;
+  ctx.fillStyle='rgba(56,189,248,0.7)'; ctx.font='10px Noto Sans SC'; ctx.textAlign='left';
+  ctx.fillText('冰点 0°C', descX, ty-bh*(20/150)+4);
+  ctx.fillStyle='rgba(248,113,113,0.7)';
+  ctx.fillText('沸点 100°C', descX, ty-bh*(120/150)+4);
+  const cy=ty-bh*t;
+  ctx.strokeStyle=`hsl(${hue},90%,60%)`; ctx.lineWidth=2;
+  ctx.shadowColor=`hsl(${hue},90%,60%)`; ctx.shadowBlur=6;
+  ctx.beginPath(); ctx.moveTo(tx-bw/2-18,cy); ctx.lineTo(tx-bw/2,cy); ctx.stroke();
+  ctx.shadowBlur=0;
+  ctx.fillStyle=`hsl(${hue},90%,65%)`; ctx.font='bold 11px Noto Sans SC'; ctx.textAlign='right';
+  ctx.fillText(temp+'°C', tx-bw/2-20, cy+4);
+  ctx.fillStyle=`hsl(${hue},60%,25%)`;
+  ctx.beginPath(); ctx.roundRect(W*0.52, H/2-18, W*0.44, 36, 8); ctx.fill();
+  ctx.fillStyle=`hsl(${hue},90%,75%)`; ctx.font='bold 13px Noto Sans SC'; ctx.textAlign='center';
+  ctx.fillText(state, W*0.52+W*0.22, H/2+6);
+}
+
+// ============================================================
+// INIT & RESIZE
+// ============================================================
+function redrawAll(){
+  try { drawMotion(); } catch(e){}
+  try { drawLever(); } catch(e){}
+  try { updateInclineLabel(); } catch(e){}
+  try { drawBuoyancy(); } catch(e){}
+  try { drawPressure(); } catch(e){}
+  try { drawPulley(); } catch(e){}
+  try { drawReflect(); } catch(e){}
+  try { drawRefract(); } catch(e){}
+  try { drawLens(); } catch(e){}
+  try { drawSeries(); } catch(e){}
+  try { drawParallel(); } catch(e){}
+  try { drawRheostat(); } catch(e){}
+  try { drawCircuitState(); } catch(e){}
+  try { drawSafetyWire(); } catch(e){}
+  try { drawFuse(); } catch(e){}
+  try { updateHeatLabel(); } catch(e){}
+  try { updateSoundLabel(); } catch(e){}
+  try { drawThermo(); } catch(e){}
+}
+
+window.addEventListener('load',()=>{
+  resizeAllCanvas();
+  setTimeout(()=>{ resizeAllCanvas(); redrawAll(); }, 150);
+});
+window.addEventListener('resize',()=>{ resizeAllCanvas(); redrawAll(); });
+</script>
+</body>
+</html>

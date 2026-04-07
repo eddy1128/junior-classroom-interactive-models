@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>牛顿第二定律互动模型（升级版）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --warn: #ef4444;
+      --green: #16a34a;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 20px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+
+    .control-box {
+      border: 1px solid #eef2f7;
+      background: #fbfdff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.97;
+    }
+
+    .primary {
+      background: #111827;
+      color: #fff;
+    }
+
+    .secondary {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .warn {
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .formula {
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(37,99,235,0.10), rgba(22,163,74,0.08));
+      margin: 0 0 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid #eef2f7;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fcfdff;
+    }
+
+    .stat .k {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .stat .v {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .teaching {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .main {
+      padding: 18px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      border-radius: 18px;
+      border: 1px solid #edf2f7;
+    }
+
+    .step-box {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .step-card {
+      border-radius: 16px;
+      border: 1px solid #edf2f7;
+      background: #fbfdff;
+      padding: 14px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-content {
+      color: var(--muted);
+      line-height: 1.8;
+      min-height: 52px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 14px; height: 14px; border-radius: 999px; display: inline-block; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>牛顿第二定律互动模型（升级版）</h1>
+    <div class="subtitle">
+      这个版本加入了 <strong>摩擦力开关</strong>、<strong>自动播放/暂停</strong>、<strong>速度与位移实时显示</strong>、<strong>分步教学说明</strong> 和 <strong>速度-时间图</strong>。课堂上可以直接演示：<strong>合力越大，加速度越大；质量越大，加速度越小。</strong>
+    </div>
+
+    <div class="grid">
+      <div class="card panel">
+        <div class="section-title">参数控制</div>
+
+        <div class="control-box">
+          <label for="forceRange">拉力 F（牛）</label>
+          <input id="forceRange" type="range" min="0" max="24" step="0.5" value="8" />
+          <div class="row"><span>当前拉力</span><strong id="forceText">8 N</strong></div>
+        </div>
+
+        <div class="control-box">
+          <label for="massRange">质量 m（千克）</label>
+          <input id="massRange" type="range" min="1" max="12" step="0.5" value="2" />
+          <div class="row"><span>当前质量</span><strong id="massText">2 kg</strong></div>
+        </div>
+
+        <div class="control-box">
+          <label for="frictionRange">摩擦力 f（牛）</label>
+          <input id="frictionRange" type="range" min="0" max="12" step="0.5" value="2" />
+          <div class="row"><span>当前摩擦</span><strong id="frictionText">2 N</strong></div>
+        </div>
+
+        <div class="btn-grid">
+          <button id="playBtn" class="primary">暂停动画</button>
+          <button id="resetBtn" class="secondary">重置小车</button>
+          <button id="frictionToggle" class="primary">关闭摩擦</button>
+          <button id="exampleBtn" class="secondary">课堂示例</button>
+          <button id="stepBtn" class="primary">下一步讲解</button>
+          <button id="clearGraphBtn" class="warn">清空图像</button>
+        </div>
+
+        <div class="formula" id="formulaText">F合 = F - f，a = F合 / m</div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="k">合力 F合</div>
+            <div class="v" id="netForceText">6 N</div>
+          </div>
+          <div class="stat">
+            <div class="k">加速度 a</div>
+            <div class="v" id="accText">3 m/s²</div>
+          </div>
+          <div class="stat">
+            <div class="k">速度 v</div>
+            <div class="v" id="speedText">0 m/s</div>
+          </div>
+          <div class="stat">
+            <div class="k">位移 x</div>
+            <div class="v" id="distanceText">0 m</div>
+          </div>
+        </div>
+
+        <div class="teaching">
+          教学建议：先把摩擦力关掉，让学生先观察最纯粹的牛顿第二定律；再打开摩擦力，引导学生理解“不是看拉力本身，而是看合力”。
+        </div>
+      </div>
+
+      <div class="card main">
+        <canvas id="scene" width="820" height="330"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:#ef4444"></i> 拉力</span>
+          <span><i class="dot" style="background:#9333ea"></i> 摩擦力</span>
+          <span><i class="dot" style="background:#16a34a"></i> 速度-时间图</span>
+          <span><i class="dot" style="background:#2563eb"></i> 小车</span>
+        </div>
+
+        <div class="step-box">
+          <div class="step-card">
+            <div class="step-title">分步教学</div>
+            <div class="step-content" id="stepContent">第1步：先观察拉力、质量和摩擦力三个量。尝试改变拉力，看看加速度如何变化。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+
+    const forceRange = document.getElementById('forceRange');
+    const massRange = document.getElementById('massRange');
+    const frictionRange = document.getElementById('frictionRange');
+
+    const forceText = document.getElementById('forceText');
+    const massText = document.getElementById('massText');
+    const frictionText = document.getElementById('frictionText');
+    const netForceText = document.getElementById('netForceText');
+    const accText = document.getElementById('accText');
+    const speedText = document.getElementById('speedText');
+    const distanceText = document.getElementById('distanceText');
+    const formulaText = document.getElementById('formulaText');
+    const stepContent = document.getElementById('stepContent');
+
+    const playBtn = document.getElementById('playBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const frictionToggle = document.getElementById('frictionToggle');
+    const exampleBtn = document.getElementById('exampleBtn');
+    const stepBtn = document.getElementById('stepBtn');
+    const clearGraphBtn = document.getElementById('clearGraphBtn');
+
+    let running = true;
+    let frictionEnabled = true;
+    let time = 0;
+    let x = 70;
+    let v = 0;
+    let sMeters = 0;
+    let history = [];
+    let stepIndex = 0;
+
+    const steps = [
+      '第1步：先观察拉力、质量和摩擦力三个量。尝试改变拉力，看看加速度如何变化。',
+      '第2步：保持质量不变，增大拉力。你会发现合力变大，小车速度增加得更快。',
+      '第3步：保持拉力不变，增大质量。你会发现小车更“笨重”，加速度变小。',
+      '第4步：打开摩擦力后，要提醒学生：决定运动变化快慢的不是拉力本身，而是合力。',
+      '第5步：观察速度-时间图。斜率越大，说明加速度越大，这能把图像和运动联系起来。'
+    ];
+
+    function fmt(n) {
+      return Number(n).toFixed(2).replace(/\.00$/, '');
+    }
+
+    function getPhysics() {
+      const F = parseFloat(forceRange.value);
+      const m = parseFloat(massRange.value);
+      const f = frictionEnabled ? parseFloat(frictionRange.value) : 0;
+      const net = Math.max(F - f, 0);
+      const a = net / m;
+      return { F, m, f, net, a };
+    }
+
+    function syncTexts() {
+      const { F, m, f, net, a } = getPhysics();
+      forceText.textContent = fmt(F) + ' N';
+      massText.textContent = fmt(m) + ' kg';
+      frictionText.textContent = fmt(f) + ' N';
+      netForceText.textContent = fmt(net) + ' N';
+      accText.textContent = fmt(a) + ' m/s²';
+      speedText.textContent = fmt(v) + ' m/s';
+      distanceText.textContent = fmt(sMeters) + ' m';
+      formulaText.textContent = `F合 = ${fmt(F)} - ${fmt(f)} = ${fmt(net)} N，a = ${fmt(net)} / ${fmt(m)} = ${fmt(a)} m/s²`;
+    }
+
+    function drawArrow(x1, y1, len, color, label, direction = 1) {
+      const x2 = x1 + len * direction;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y1);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y1);
+      ctx.lineTo(x2 - 10 * direction, y1 - 7);
+      ctx.lineTo(x2 - 10 * direction, y1 + 7);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = '16px Microsoft YaHei';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, (x1 + x2) / 2, y1 - 12);
+    }
+
+    function drawScene() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#f8fbff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i <= canvas.width; i += 40) {
+        ctx.strokeStyle = '#edf2f7';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 200);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(30, 210);
+      ctx.lineTo(790, 210);
+      ctx.stroke();
+
+      const carY = 145;
+      const carW = 120;
+      const carH = 42;
+
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(x, carY, carW, carH);
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(x + 18, carY - 18, 54, 18);
+
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.arc(x + 24, carY + carH + 8, 12, 0, Math.PI * 2);
+      ctx.arc(x + 92, carY + carH + 8, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 15px Microsoft YaHei';
+      ctx.textAlign = 'center';
+      ctx.fillText('小车', x + carW / 2, carY + 26);
+
+      const { F, f } = getPhysics();
+      if (F > 0) drawArrow(x + carW / 2, 88, 18 + F * 4.5, '#ef4444', '拉力 F', 1);
+      if (f > 0) drawArrow(x + carW / 2, 118, 18 + f * 4.5, '#9333ea', '摩擦力 f', -1);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '15px Microsoft YaHei';
+      ctx.textAlign = 'left';
+      ctx.fillText('运动区域', 34, 28);
+
+      drawGraph();
+    }
+
+    function drawGraph() {
+      const gx = 480;
+      const gy = 36;
+      const gw = 300;
+      const gh = 132;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#dbe2ea';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(gx, gy, gw, gh);
+      ctx.strokeRect(gx, gy, gw, gh);
+
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 6; i++) {
+        const yy = gy + (gh / 6) * i;
+        ctx.beginPath();
+        ctx.moveTo(gx, yy);
+        ctx.lineTo(gx + gw, yy);
+        ctx.stroke();
+      }
+      for (let i = 1; i < 6; i++) {
+        const xx = gx + (gw / 6) * i;
+        ctx.beginPath();
+        ctx.moveTo(xx, gy);
+        ctx.lineTo(xx, gy + gh);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 14px Microsoft YaHei';
+      ctx.fillText('速度-时间图', gx + 12, gy + 18);
+      ctx.font = '12px Microsoft YaHei';
+      ctx.fillText('v', gx + 8, gy + 34);
+      ctx.fillText('t', gx + gw - 12, gy + gh - 8);
+
+      if (history.length > 1) {
+        ctx.strokeStyle = '#16a34a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const maxT = 10;
+        const maxV = Math.max(8, ...history.map(p => p.v));
+        history.forEach((p, idx) => {
+          const px = gx + (Math.min(p.t, maxT) / maxT) * gw;
+          const py = gy + gh - (p.v / maxV) * (gh - 12);
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+    }
+
+    function tick() {
+      const dt = 0.016;
+      if (running) {
+        const { a } = getPhysics();
+        v += a * dt;
+        sMeters += v * dt;
+        x += v * 3.6;
+        time += dt;
+
+        if (time - (history[history.length - 1]?.t || 0) > 0.08) {
+          history.push({ t: time, v });
+          if (history.length > 220) history.shift();
+        }
+
+        if (x > 650) {
+          x = 70;
+          v = 0;
+          sMeters = 0;
+          time = 0;
+          history = [];
+        }
+      }
+
+      syncTexts();
+      drawScene();
+      requestAnimationFrame(tick);
+    }
+
+    function resetCar() {
+      x = 70;
+      v = 0;
+      sMeters = 0;
+      time = 0;
+      history = [];
+      syncTexts();
+      drawScene();
+    }
+
+    [forceRange, massRange, frictionRange].forEach(el => {
+      el.addEventListener('input', () => {
+        syncTexts();
+      });
+    });
+
+    playBtn.addEventListener('click', () => {
+      running = !running;
+      playBtn.textContent = running ? '暂停动画' : '播放动画';
+    });
+
+    resetBtn.addEventListener('click', resetCar);
+
+    frictionToggle.addEventListener('click', () => {
+      frictionEnabled = !frictionEnabled;
+      frictionToggle.textContent = frictionEnabled ? '关闭摩擦' : '开启摩擦';
+      resetCar();
+    });
+
+    exampleBtn.addEventListener('click', () => {
+      forceRange.value = 10;
+      massRange.value = 2;
+      frictionRange.value = 2;
+      frictionEnabled = true;
+      frictionToggle.textContent = '关闭摩擦';
+      stepIndex = 0;
+      stepContent.textContent = steps[stepIndex];
+      resetCar();
+    });
+
+    stepBtn.addEventListener('click', () => {
+      stepIndex = (stepIndex + 1) % steps.length;
+      stepContent.textContent = steps[stepIndex];
+    });
+
+    clearGraphBtn.addEventListener('click', () => {
+      history = [];
+      time = 0;
+    });
+
+    syncTexts();
+    tick();
+  </script>
+</body>
+</html>
+

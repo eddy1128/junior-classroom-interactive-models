@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三角形考点互动教学模型</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #e6ebf2;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --orange: #f97316;
+      --orange-soft: #ffedd5;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 980px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      border: 1px solid rgba(230, 235, 242, 0.95);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 20px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .mode-grid,
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.97;
+    }
+
+    .mode-btn {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .mode-btn.active {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .preset-btn {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .submode-box {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: none;
+    }
+
+    .submode-box.show {
+      display: block;
+    }
+
+    .submode-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .submode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+      gap: 10px;
+    }
+
+    .submode-btn {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #dbe3ef;
+    }
+
+    .submode-btn.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    .control-box {
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #fbfdff;
+      border: 1px solid #eef2f7;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .formula {
+      margin: 16px 0;
+      padding: 16px;
+      border-radius: 18px;
+      text-align: center;
+      font-size: clamp(20px, 2.4vw, 26px);
+      line-height: 1.35;
+      font-weight: 900;
+      background: linear-gradient(90deg, rgba(37,99,235,0.10), rgba(124,58,237,0.08), rgba(5,150,105,0.08));
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid #edf2f7;
+      background: #fcfdff;
+    }
+
+    .stat .k {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat .v {
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.2;
+      word-break: break-word;
+      font-weight: 900;
+    }
+
+    .teaching-tip {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .main {
+      padding: 18px;
+    }
+
+    .canvas-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #edf2f7;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: transparent;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .brief-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid #edf2f7;
+      background: #fbfdff;
+    }
+
+    .brief-card b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .brief-card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .blue { border-left: 6px solid var(--accent); }
+    .orange { border-left: 6px solid var(--orange); }
+    .green { border-left: 6px solid var(--green); }
+    .purple { border-left: 6px solid var(--purple); }
+
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-grid,
+      .preset-grid,
+      .submode-grid,
+      .brief-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>三角形考点互动教学模型</h1>
+      <div class="subtitle">
+        面向初中数学课堂，围绕“三角形内角和、外角性质、三边关系”三个高频考点设计。同一个三角形模型可随参数变化实时更新，适合做“观察、计算、验证、归纳”的课堂演示。
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card panel">
+        <div class="section-title">考点切换</div>
+        <div class="mode-grid">
+          <button class="mode-btn active" data-mode="angleSum">内角和</button>
+          <button class="mode-btn" data-mode="exterior">外角性质</button>
+          <button class="mode-btn" data-mode="inequality">三边关系</button>
+          <button class="mode-btn" data-mode="classification">分类观察</button>
+          <button class="mode-btn" data-mode="area">面积关系</button>
+          <button class="mode-btn" data-mode="specialLines">重要线段</button>
+          <button class="mode-btn" data-mode="congruence">全等判定</button>
+        </div>
+
+        <div class="submode-box" id="congruenceBox">
+          <div class="submode-title">全等判定切换</div>
+          <div class="submode-grid">
+            <button class="submode-btn active" data-case="SSS">SSS</button>
+            <button class="submode-btn" data-case="SAS">SAS</button>
+            <button class="submode-btn" data-case="ASA">ASA</button>
+          </div>
+        </div>
+
+        <div class="section-title">典型预设</div>
+        <div class="preset-grid">
+          <button class="preset-btn" data-preset="acute">锐角三角形</button>
+          <button class="preset-btn" data-preset="right">直角三角形</button>
+          <button class="preset-btn" data-preset="obtuse">钝角三角形</button>
+          <button class="preset-btn" data-preset="isosceles">等腰三角形</button>
+        </div>
+
+        <div class="section-title">参数调节</div>
+        <div class="control-box">
+          <label for="baseRange">底边长度 AB</label>
+          <input id="baseRange" type="range" min="240" max="420" step="2" value="300" />
+          <div class="row"><span>当前值</span><strong id="baseVal">300</strong></div>
+        </div>
+
+        <div class="control-box">
+          <label for="xRange">顶点横向位置</label>
+          <input id="xRange" type="range" min="160" max="500" step="2" value="320" />
+          <div class="row"><span>当前值</span><strong id="xVal">320</strong></div>
+        </div>
+
+        <div class="control-box">
+          <label for="heightRange">顶点高度</label>
+          <input id="heightRange" type="range" min="110" max="310" step="2" value="220" />
+          <div class="row"><span>当前值</span><strong id="heightVal">220</strong></div>
+        </div>
+
+        <div class="formula" id="formulaText">∠A + ∠B + ∠C = 180°</div>
+
+        <div class="stats">
+          <div class="stat blue">
+            <div class="k" id="stat1Label">∠A</div>
+            <div class="v" id="stat1Value">0°</div>
+          </div>
+          <div class="stat orange">
+            <div class="k" id="stat2Label">∠B</div>
+            <div class="v" id="stat2Value">0°</div>
+          </div>
+          <div class="stat green">
+            <div class="k" id="stat3Label">∠C</div>
+            <div class="v" id="stat3Value">0°</div>
+          </div>
+          <div class="stat purple">
+            <div class="k" id="stat4Label">结论</div>
+            <div class="v" id="stat4Value">180°</div>
+          </div>
+        </div>
+
+        <div class="teaching-tip" id="teachingTip">
+          教学提示：拖动顶点位置，观察三个内角如何变化。虽然角的大小不同，但三个内角的和始终保持 180°。
+        </div>
+      </div>
+
+      <div class="card main">
+        <div class="canvas-wrap">
+          <svg id="svg" viewBox="0 0 920 660" aria-label="三角形考点教学图"></svg>
+        </div>
+
+        <div class="brief-grid">
+          <div class="brief-card blue">
+            <b id="briefTitle1">考点关键词</b>
+            <span id="briefText1">内角和定理：任意三角形三个内角的和等于 180°。</span>
+          </div>
+          <div class="brief-card orange">
+            <b id="briefTitle2">读图重点</b>
+            <span id="briefText2">关注角、边、延长线之间的数量关系，先看变化，再看不变。</span>
+          </div>
+          <div class="brief-card green">
+            <b id="briefTitle3">解题切入</b>
+            <span id="briefText3">已知两个角求第三个角，是内角和定理最常见的直接应用。</span>
+          </div>
+        </div>
+
+        <div class="footer-note" id="footerNote">
+          说明：本模型默认展示同一个三角形在不同考点下的不同读图方式。课堂上可先让学生口述“看到了什么”，再引导总结公式。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const svg = document.getElementById('svg');
+    const baseRange = document.getElementById('baseRange');
+    const xRange = document.getElementById('xRange');
+    const heightRange = document.getElementById('heightRange');
+    const baseVal = document.getElementById('baseVal');
+    const xVal = document.getElementById('xVal');
+    const heightVal = document.getElementById('heightVal');
+    const formulaText = document.getElementById('formulaText');
+    const stat1Label = document.getElementById('stat1Label');
+    const stat2Label = document.getElementById('stat2Label');
+    const stat3Label = document.getElementById('stat3Label');
+    const stat4Label = document.getElementById('stat4Label');
+    const stat1Value = document.getElementById('stat1Value');
+    const stat2Value = document.getElementById('stat2Value');
+    const stat3Value = document.getElementById('stat3Value');
+    const stat4Value = document.getElementById('stat4Value');
+    const teachingTip = document.getElementById('teachingTip');
+    const briefTitle1 = document.getElementById('briefTitle1');
+    const briefTitle2 = document.getElementById('briefTitle2');
+    const briefTitle3 = document.getElementById('briefTitle3');
+    const briefText1 = document.getElementById('briefText1');
+    const briefText2 = document.getElementById('briefText2');
+    const briefText3 = document.getElementById('briefText3');
+    const footerNote = document.getElementById('footerNote');
+    const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+    const congruenceBox = document.getElementById('congruenceBox');
+    const congruenceButtons = Array.from(document.querySelectorAll('.submode-btn'));
+
+    let mode = 'angleSum';
+    let congruenceCase = 'SSS';
+
+    function fmt(n) {
+      return Number(n).toFixed(1).replace(/\.0$/, '');
+    }
+
+    function line(x1, y1, x2, y2, color = '#475569', width = 2, dash = '') {
+      const dashAttr = dash ? ` stroke-dasharray="${dash}"` : '';
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}"${dashAttr} />`;
+    }
+
+    function circle(x, y, r, fill, stroke = 'none', width = 0) {
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" />`;
+    }
+
+    function text(x, y, content, size = 18, color = '#0f172a', weight = 700, anchor = 'middle') {
+      return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}" dominant-baseline="middle">${content}</text>`;
+    }
+
+    function polygon(points, fill, stroke = '#0f172a', width = 2.4) {
+      return `<polygon points="${points.map((p) => p.join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" />`;
+    }
+
+    function rect(x, y, width, height, fill, stroke = '#dbe3ef', radius = 18, strokeWidth = 1.4, dash = '') {
+      const dashAttr = dash ? ` stroke-dasharray="${dash}"` : '';
+      return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr} />`;
+    }
+
+    function midpoint(p1, p2) {
+      return { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+    }
+
+    function segmentPoint(p1, p2, t) {
+      return {
+        x: p1.x + (p2.x - p1.x) * t,
+        y: p1.y + (p2.y - p1.y) * t
+      };
+    }
+
+    function rotateVector(vx, vy, deg) {
+      const rad = deg * Math.PI / 180;
+      return {
+        x: vx * Math.cos(rad) - vy * Math.sin(rad),
+        y: vx * Math.sin(rad) + vy * Math.cos(rad)
+      };
+    }
+
+    function sideTicks(p1, p2, count, color) {
+      const mid = midpoint(p1, p2);
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+      let out = '';
+      for (let i = 0; i < count; i += 1) {
+        const shift = (i - (count - 1) / 2) * 11;
+        const cx = mid.x + ux * shift;
+        const cy = mid.y + uy * shift;
+        out += `<line x1="${cx - nx * 9}" y1="${cy - ny * 9}" x2="${cx + nx * 9}" y2="${cy + ny * 9}" stroke="${color}" stroke-width="2.4" stroke-linecap="round" />`;
+      }
+      return out;
+    }
+
+    function angleArc(cx, cy, startDeg, endDeg, radius, color, width = 4) {
+      let delta = endDeg - startDeg;
+      if (delta < 0) delta += 360;
+      const largeArc = delta > 180 ? 1 : 0;
+      const startRad = startDeg * Math.PI / 180;
+      const endRad = endDeg * Math.PI / 180;
+      const x1 = cx + Math.cos(startRad) * radius;
+      const y1 = cy + Math.sin(startRad) * radius;
+      const x2 = cx + Math.cos(endRad) * radius;
+      const y2 = cy + Math.sin(endRad) * radius;
+      return `<path d="M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" />`;
+    }
+
+    function angleSector(cx, cy, startDeg, endDeg, radius, fill, stroke) {
+      let delta = endDeg - startDeg;
+      if (delta < 0) delta += 360;
+      const largeArc = delta > 180 ? 1 : 0;
+      const startRad = startDeg * Math.PI / 180;
+      const endRad = endDeg * Math.PI / 180;
+      const x1 = cx + Math.cos(startRad) * radius;
+      const y1 = cy + Math.sin(startRad) * radius;
+      const x2 = cx + Math.cos(endRad) * radius;
+      const y2 = cy + Math.sin(endRad) * radius;
+      return `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4" />`;
+    }
+
+    function gridBackground() {
+      let out = '';
+      for (let x = 0; x <= 920; x += 40) {
+        out += `<line x1="${x}" y1="0" x2="${x}" y2="660" stroke="#f1f5f9" stroke-width="1" />`;
+      }
+      for (let y = 0; y <= 660; y += 40) {
+        out += `<line x1="0" y1="${y}" x2="920" y2="${y}" stroke="#f1f5f9" stroke-width="1" />`;
+      }
+      return out;
+    }
+
+    function distance(p1, p2) {
+      return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+    }
+
+    function angleAt(vertex, p1, p2) {
+      const v1x = p1.x - vertex.x;
+      const v1y = p1.y - vertex.y;
+      const v2x = p2.x - vertex.x;
+      const v2y = p2.y - vertex.y;
+      const dot = v1x * v2x + v1y * v2y;
+      const len1 = Math.hypot(v1x, v1y);
+      const len2 = Math.hypot(v2x, v2y);
+      const cos = Math.min(1, Math.max(-1, dot / (len1 * len2)));
+      return Math.acos(cos) * 180 / Math.PI;
+    }
+
+    function directionDeg(from, to) {
+      const deg = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
+      return deg < 0 ? deg + 360 : deg;
+    }
+
+    function bisectorDeg(startDeg, endDeg) {
+      let s = startDeg;
+      let e = endDeg;
+      while (e < s) e += 360;
+      return (s + e) / 2;
+    }
+
+    function projectPoint(origin, deg, length) {
+      const rad = deg * Math.PI / 180;
+      return {
+        x: origin.x + Math.cos(rad) * length,
+        y: origin.y + Math.sin(rad) * length
+      };
+    }
+
+    function classifyBySides(a, b, c) {
+      const eps = 1.2;
+      if (Math.abs(a - b) < eps && Math.abs(b - c) < eps) return '等边三角形';
+      if (Math.abs(a - b) < eps || Math.abs(b - c) < eps || Math.abs(a - c) < eps) return '等腰三角形';
+      return '不等边三角形';
+    }
+
+    function classifyByAngles(A, B, C) {
+      const maxAngle = Math.max(A, B, C);
+      if (Math.abs(maxAngle - 90) < 0.4) return '直角三角形';
+      if (maxAngle > 90) return '钝角三角形';
+      return '锐角三角形';
+    }
+
+    function setPreset(name) {
+      if (name === 'acute') {
+        baseRange.value = 300;
+        xRange.value = 320;
+        heightRange.value = 230;
+      } else if (name === 'right') {
+        baseRange.value = 300;
+        xRange.value = 160;
+        heightRange.value = 220;
+      } else if (name === 'obtuse') {
+        baseRange.value = 300;
+        xRange.value = 180;
+        heightRange.value = 150;
+      } else if (name === 'isosceles') {
+        baseRange.value = 320;
+        xRange.value = 320;
+        heightRange.value = 240;
+      }
+      update();
+    }
+
+    function updateStats(config) {
+      congruenceBox.classList.toggle('show', mode === 'congruence');
+      stat1Label.textContent = config.labels[0];
+      stat2Label.textContent = config.labels[1];
+      stat3Label.textContent = config.labels[2];
+      stat4Label.textContent = config.labels[3];
+      stat1Value.textContent = config.values[0];
+      stat2Value.textContent = config.values[1];
+      stat3Value.textContent = config.values[2];
+      stat4Value.textContent = config.values[3];
+      formulaText.textContent = config.formula;
+      teachingTip.textContent = config.tip;
+      briefTitle1.textContent = config.briefs[0].title;
+      briefTitle2.textContent = config.briefs[1].title;
+      briefTitle3.textContent = config.briefs[2].title;
+      briefText1.textContent = config.briefs[0].text;
+      briefText2.textContent = config.briefs[1].text;
+      briefText3.textContent = config.briefs[2].text;
+      footerNote.textContent = config.footer;
+    }
+
+    function update() {
+      const base = parseFloat(baseRange.value);
+      const apexX = parseFloat(xRange.value);
+      const height = parseFloat(heightRange.value);
+
+      baseVal.textContent = fmt(base);
+      xVal.textContent = fmt(apexX);
+      heightVal.textContent = fmt(height);
+
+      const A = { x: 160, y: 480 };
+      const B = { x: 160 + base, y: 480 };
+      const C = { x: apexX, y: 480 - height };
+
+      const sideA = distance(B, C);
+      const sideB = distance(A, C);
+      const sideC = distance(A, B);
+      const angleA = angleAt(A, B, C);
+      const angleB = angleAt(B, A, C);
+      const angleC = angleAt(C, A, B);
+
+      const startA = directionDeg(A, C);
+      const endA = directionDeg(A, B);
+      const startB = directionDeg(B, A);
+      const endB = directionDeg(B, C);
+      const startC = directionDeg(C, B);
+      const endC = directionDeg(C, A);
+
+      const sideType = classifyBySides(sideA, sideB, sideC);
+      const angleType = classifyByAngles(angleA, angleB, angleC);
+      const longest = Math.max(sideA, sideB, sideC);
+      const rest = sideA + sideB + sideC - longest;
+      const surplus = rest - longest;
+      const exteriorAtC = 180 - angleC;
+      const foot = { x: C.x, y: A.y };
+      const medianPoint = midpoint(A, B);
+      const bisectorRatio = sideB / (sideA + sideB);
+      const bisectorPoint = segmentPoint(A, B, bisectorRatio);
+
+      let markup = gridBackground();
+
+      if (mode === 'congruence') {
+        const demoBase = 170;
+        const demoHeight = Math.max(74, (height / base) * demoBase);
+        const demoOffset = ((apexX - A.x) / base) * demoBase;
+        const P = { x: 150, y: 470 };
+        const Q = { x: P.x + demoBase, y: P.y };
+        const R = { x: P.x + demoOffset, y: P.y - demoHeight };
+        const origin2 = { x: 620, y: 420 };
+        const rotBase = rotateVector(demoBase, 0, -26);
+        const rotApex = rotateVector(demoOffset, -demoHeight, -26);
+        const P2 = { x: origin2.x, y: origin2.y };
+        const Q2 = { x: origin2.x + rotBase.x, y: origin2.y + rotBase.y };
+        const R2 = { x: origin2.x + rotApex.x, y: origin2.y + rotApex.y };
+
+        markup += polygon([[P.x, P.y], [Q.x, Q.y], [R.x, R.y]], 'rgba(37,99,235,0.08)', '#0f172a', 2.8);
+        markup += polygon([[P2.x, P2.y], [Q2.x, Q2.y], [R2.x, R2.y]], 'rgba(5,150,105,0.08)', '#0f172a', 2.8);
+        markup += text(P.x - 18, P.y + 18, 'A', 18, '#2563eb');
+        markup += text(Q.x + 18, Q.y + 18, 'B', 18, '#2563eb');
+        markup += text(R.x, R.y - 20, 'C', 18, '#2563eb');
+        markup += text(P2.x - 18, P2.y + 18, 'A′', 18, '#059669');
+        markup += text(Q2.x + 18, Q2.y + 18, 'B′', 18, '#059669');
+        markup += text(R2.x, R2.y - 20, 'C′', 18, '#059669');
+        markup += text(460, 54, '两个三角形完全重合时，叫作全等三角形', 22, '#111827', 900);
+
+        if (congruenceCase === 'SSS') {
+          markup += sideTicks(P, Q, 1, '#2563eb');
+          markup += sideTicks(P2, Q2, 1, '#059669');
+          markup += sideTicks(Q, R, 2, '#2563eb');
+          markup += sideTicks(Q2, R2, 2, '#059669');
+          markup += sideTicks(R, P, 3, '#2563eb');
+          markup += sideTicks(R2, P2, 3, '#059669');
+          markup += text(460, 108, 'SSS：三边分别对应相等', 24, '#7c3aed', 900);
+
+          updateStats({
+            labels: ['判定方式', '对应边 1', '对应边 2', '对应边 3'],
+            values: ['SSS', 'AB = A′B′', 'BC = B′C′', 'CA = C′A′'],
+            formula: 'SSS：三边对应相等的两个三角形全等',
+            tip: '教学提示：先找三组对应边，再强调“对应”二字，防止学生只看数值不看位置。',
+            briefs: [
+              { title: '考点关键词', text: 'SSS 判定：三边分别对应相等，可以直接判定全等。' },
+              { title: '读图重点', text: '同样的记号代表对应边相等，记号个数不同表示不同边组。' },
+              { title: '解题切入', text: '边边边题型通常先把三组对应边一一找全，再下结论。' }
+            ],
+            footer: '说明：蓝色与绿色三角形形状和大小完全一致，只是位置与朝向不同。'
+          });
+        } else if (congruenceCase === 'SAS') {
+          markup += sideTicks(P, Q, 1, '#2563eb');
+          markup += sideTicks(P2, Q2, 1, '#059669');
+          markup += sideTicks(P, R, 2, '#2563eb');
+          markup += sideTicks(P2, R2, 2, '#059669');
+          markup += angleArc(P.x, P.y, directionDeg(P, Q), directionDeg(P, R), 34, '#f97316', 4.2);
+          markup += angleArc(P2.x, P2.y, directionDeg(P2, Q2), directionDeg(P2, R2), 34, '#f97316', 4.2);
+          markup += text(460, 108, 'SAS：两边及其夹角分别对应相等', 24, '#7c3aed', 900);
+
+          updateStats({
+            labels: ['判定方式', '对应边', '夹角', '对应边'],
+            values: ['SAS', 'AB = A′B′', '∠A = ∠A′', 'AC = A′C′'],
+            formula: 'SAS：两边和它们的夹角对应相等，可判定全等',
+            tip: '教学提示：重点强调“夹角”必须夹在两条已知边之间，避免把非夹角误当成 SAS。',
+            briefs: [
+              { title: '考点关键词', text: 'SAS 判定：两边及其夹角分别对应相等。' },
+              { title: '读图重点', text: '要先确认角的位置是否正好夹在两条已知边之间。' },
+              { title: '解题切入', text: '若题目同时给出两边和一个角，先判断这个角是不是夹角。' }
+            ],
+            footer: '说明：本模式用边的刻痕和角弧同时标记，突出“夹角”条件。'
+          });
+        } else {
+          markup += sideTicks(P, Q, 1, '#2563eb');
+          markup += sideTicks(P2, Q2, 1, '#059669');
+          markup += angleArc(P.x, P.y, directionDeg(P, Q), directionDeg(P, R), 34, '#2563eb', 4.2);
+          markup += angleArc(Q.x, Q.y, directionDeg(Q, R), directionDeg(Q, P), 34, '#f97316', 4.2);
+          markup += angleArc(P2.x, P2.y, directionDeg(P2, Q2), directionDeg(P2, R2), 34, '#2563eb', 4.2);
+          markup += angleArc(Q2.x, Q2.y, directionDeg(Q2, R2), directionDeg(Q2, P2), 34, '#f97316', 4.2);
+          markup += text(460, 108, 'ASA：两角及其夹边分别对应相等', 24, '#7c3aed', 900);
+
+          updateStats({
+            labels: ['判定方式', '角', '夹边', '角'],
+            values: ['ASA', '∠A = ∠A′', 'AB = A′B′', '∠B = ∠B′'],
+            formula: 'ASA：两角和它们的夹边对应相等，可判定全等',
+            tip: '教学提示：先圈出两角，再确认给定的是两角之间的那条边，这样最不容易混条件。',
+            briefs: [
+              { title: '考点关键词', text: 'ASA 判定：两角及其夹边分别对应相等。' },
+              { title: '读图重点', text: '两角之间的那条边叫夹边，位置判断比数值更关键。' },
+              { title: '解题切入', text: '角角边和角边角要分清，本模式强调的是“夹边”版本。' }
+            ],
+            footer: '说明：此处选择 ASA 作为课堂高频版本，方便和 SAS 做对比辨析。'
+          });
+        }
+
+        svg.innerHTML = markup;
+        return;
+      }
+
+      markup += polygon([[A.x, A.y], [B.x, B.y], [C.x, C.y]], 'rgba(37,99,235,0.08)', '#0f172a', 2.8);
+      markup += line(A.x, A.y, B.x, B.y, '#0f172a', 3);
+      markup += line(B.x, B.y, C.x, C.y, '#0f172a', 3);
+      markup += line(C.x, C.y, A.x, A.y, '#0f172a', 3);
+      markup += circle(A.x, A.y, 5.5, '#2563eb');
+      markup += circle(B.x, B.y, 5.5, '#f97316');
+      markup += circle(C.x, C.y, 5.5, '#059669');
+      markup += text(A.x - 18, A.y + 18, 'A', 20, '#2563eb');
+      markup += text(B.x + 18, B.y + 18, 'B', 20, '#f97316');
+      markup += text(C.x, C.y - 22, 'C', 20, '#059669');
+
+      markup += angleArc(A.x, A.y, startA, endA, 42, '#2563eb');
+      markup += angleArc(B.x, B.y, startB, endB, 42, '#f97316');
+      markup += angleArc(C.x, C.y, startC, endC, 42, '#059669');
+
+      const bisectorA = bisectorDeg(startA, endA);
+      const bisectorB = bisectorDeg(startB, endB);
+      const bisectorC = bisectorDeg(startC, endC);
+      const posA = projectPoint(A, bisectorA, 66);
+      const posB = projectPoint(B, bisectorB, 66);
+      const posC = projectPoint(C, bisectorC, 66);
+
+      markup += text(posA.x, posA.y, `${fmt(angleA)}°`, 18, '#2563eb');
+      markup += text(posB.x, posB.y, `${fmt(angleB)}°`, 18, '#f97316');
+      markup += text(posC.x, posC.y, `${fmt(angleC)}°`, 18, '#059669');
+
+      const midAB = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+      const midBC = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+      const midCA = { x: (C.x + A.x) / 2, y: (C.y + A.y) / 2 };
+      markup += text(midBC.x + 28, midBC.y - 10, `a=${fmt(sideA)}`, 17, '#2563eb');
+      markup += text(midCA.x - 28, midCA.y - 10, `b=${fmt(sideB)}`, 17, '#f97316');
+      markup += text(midAB.x, midAB.y + 28, `c=${fmt(sideC)}`, 17, '#059669');
+
+      if (mode === 'angleSum') {
+        const stripY = 110;
+        const stripX = 620;
+        const r = 54;
+        markup += rect(564, 24, 320, 186, 'rgba(255,255,255,0.88)', '#dbe3ef', 22);
+        markup += text(596, 54, '三个内角可“拼”成一个平角', 20, '#0f172a', 800, 'start');
+        markup += line(stripX - 80, stripY, stripX + 200, stripY, '#94a3b8', 2);
+        markup += angleSector(stripX, stripY, 180 - angleA, 180, r, 'rgba(37,99,235,0.22)', '#2563eb');
+        markup += angleSector(stripX + 2 * r + 12, stripY, 180 - angleB, 180, r, 'rgba(249,115,22,0.22)', '#f97316');
+        markup += angleSector(stripX + 4 * r + 24, stripY, 180 - angleC, 180, r, 'rgba(5,150,105,0.20)', '#059669');
+        markup += text(648, 180, `${fmt(angleA)}°`, 18, '#2563eb', 800);
+        markup += text(700, 180, '+', 18, '#7c3aed', 900);
+        markup += text(740, 180, `${fmt(angleB)}°`, 18, '#f97316', 800);
+        markup += text(792, 180, '+', 18, '#7c3aed', 900);
+        markup += text(834, 180, `${fmt(angleC)}°`, 18, '#059669', 800);
+        markup += text(882, 180, '=', 18, '#7c3aed', 900);
+        markup += text(906, 180, '180°', 18, '#7c3aed', 900, 'end');
+
+        updateStats({
+          labels: ['∠A', '∠B', '∠C', '内角和'],
+          values: [`${fmt(angleA)}°`, `${fmt(angleB)}°`, `${fmt(angleC)}°`, `${fmt(angleA + angleB + angleC)}°`],
+          formula: '∠A + ∠B + ∠C = 180°',
+          tip: '教学提示：拖动顶点位置，观察三个内角如何变化。虽然角的大小不同，但三个内角的和始终保持 180°。',
+          briefs: [
+            { title: '考点关键词', text: '内角和定理：任意三角形三个内角的和等于 180°。' },
+            { title: '读图重点', text: '把三个角看成可以平移拼接，最终能拼成一个平角。' },
+            { title: '解题切入', text: '已知两个角求第三个角，优先想到“180°减去另外两个角”。' }
+          ],
+          footer: '说明：右侧上方的拼角示意，用来帮助学生从“图形变化”过渡到“定理表达”。'
+        });
+      } else if (mode === 'exterior') {
+        const extendLength = 220;
+        const extDeg = directionDeg(C, { x: C.x + (C.x - A.x), y: C.y + (C.y - A.y) });
+        const D = projectPoint(C, extDeg, extendLength);
+        const outerBisector = bisectorDeg(startC, extDeg);
+        const outerLabelPos = projectPoint(C, outerBisector, 88);
+
+        markup += line(C.x, C.y, D.x, D.y, '#7c3aed', 3, '10 8');
+        markup += angleArc(C.x, C.y, startC, extDeg, 58, '#7c3aed', 4.5);
+        markup += text(outerLabelPos.x, outerLabelPos.y, `外角=${fmt(exteriorAtC)}°`, 19, '#7c3aed');
+        markup += rect(594, 36, 256, 238, 'rgba(255,255,255,0.88)', '#dbe3ef', 22);
+        markup += text(626, 86, `外角 = ∠A + ∠B`, 24, '#7c3aed', 900, 'start');
+        markup += text(626, 132, `${fmt(exteriorAtC)}° = ${fmt(angleA)}° + ${fmt(angleB)}°`, 20, '#111827', 800, 'start');
+        markup += line(640, 200, 800, 200, '#e2e8f0', 2);
+        markup += `<rect x="624" y="220" width="98" height="34" rx="17" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.2" />`;
+        markup += `<rect x="738" y="220" width="98" height="34" rx="17" fill="rgba(249,115,22,0.10)" stroke="#f97316" stroke-width="1.2" />`;
+        markup += text(673, 237, '∠A 远内角', 14, '#2563eb', 800);
+        markup += text(787, 237, '∠B 远内角', 14, '#f97316', 800);
+
+        updateStats({
+          labels: ['∠A', '∠B', '∠BCD 外角', '验证'],
+          values: [`${fmt(angleA)}°`, `${fmt(angleB)}°`, `${fmt(exteriorAtC)}°`, `${fmt(angleA + angleB)}°`],
+          formula: '三角形外角 = 与它不相邻的两个内角和',
+          tip: '教学提示：先让学生找出“外角”和“两个不相邻的内角”，再比较数量关系，强化“外角等于两个远内角和”。',
+          briefs: [
+            { title: '考点关键词', text: '三角形一个外角等于与它不相邻的两个内角之和。' },
+            { title: '读图重点', text: '外角要通过延长一边形成，别把相邻内角误认成“两个远内角”。' },
+            { title: '解题切入', text: '见到延长线和角度求值题，优先检查能否套用外角性质。' }
+          ],
+          footer: '说明：图中将边 CA 在顶点 C 处继续延长，用虚线突出“外角”来源。'
+        });
+      } else if (mode === 'inequality') {
+        const barX = 600;
+        const barY = 90;
+        const scale = 0.56;
+        const longestLabel = longest === sideA ? 'a' : longest === sideB ? 'b' : 'c';
+        const restLabel = longest === sideA ? 'b + c' : longest === sideB ? 'a + c' : 'a + b';
+
+        markup += text(715, 50, '任意两边之和大于第三边', 24, '#111827', 900);
+        markup += `<rect x="${barX}" y="${barY}" width="${rest * scale}" height="24" rx="12" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="1.6" />`;
+        markup += `<rect x="${barX}" y="${barY + 48}" width="${longest * scale}" height="24" rx="12" fill="rgba(249,115,22,0.18)" stroke="#f97316" stroke-width="1.6" />`;
+        markup += text(barX - 12, barY + 12, restLabel, 17, '#2563eb', 800, 'end');
+        markup += text(barX - 12, barY + 60, longestLabel, 17, '#f97316', 800, 'end');
+        markup += text(barX + rest * scale + 26, barY + 12, fmt(rest), 18, '#2563eb', 800, 'start');
+        markup += text(barX + longest * scale + 26, barY + 60, fmt(longest), 18, '#f97316', 800, 'start');
+        markup += text(720, 190, `差值：${fmt(surplus)}`, 20, surplus > 0 ? '#059669' : '#dc2626', 900);
+        markup += text(720, 225, surplus > 0 ? '两边和仍然大于第三边，三角形可以成立。' : '三边关系不满足。', 18, '#475569', 700);
+
+        updateStats({
+          labels: ['a+b+c', '最长边', '其余两边和', '差值'],
+          values: [`${fmt(sideA + sideB + sideC)}`, `${fmt(longest)}`, `${fmt(rest)}`, `${fmt(surplus)}`],
+          formula: '较短两边之和 > 最长边',
+          tip: '教学提示：让学生把注意力放在“最长边”和“另外两边之和”的比较上，这是判断三边能否构成三角形的最快方法。',
+          briefs: [
+            { title: '考点关键词', text: '任意两边之和大于第三边，任意两边之差小于第三边。' },
+            { title: '读图重点', text: '判断三边关系时，优先找出最长边，再与另外两边之和比较。' },
+            { title: '解题切入', text: '已知两边求第三边取值范围时，同时考虑“和”和“差”两个限制。' }
+          ],
+          footer: '说明：右侧条形图把“其余两边之和”和“最长边”直接并排，便于做大小比较。'
+        });
+      } else if (mode === 'area') {
+        const rectTopY = A.y - height;
+        markup += `<rect x="${A.x}" y="${rectTopY}" width="${base}" height="${height}" fill="rgba(124,58,237,0.08)" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="10 8" />`;
+        markup += line(C.x, C.y, foot.x, foot.y, '#7c3aed', 3, '10 8');
+        markup += text(foot.x + 26, (foot.y + C.y) / 2, `高=${fmt(height)}`, 18, '#7c3aed', 800, 'start');
+        markup += text((A.x + B.x) / 2, A.y + 56, `底=${fmt(base)}`, 18, '#111827', 800);
+        markup += text(720, 70, '面积 = 底 × 高 ÷ 2', 26, '#7c3aed', 900);
+        markup += text(720, 118, `${fmt(base)} × ${fmt(height)} ÷ 2 = ${fmt(base * height / 2)}`, 22, '#111827', 800);
+        markup += text(720, 170, '虚线矩形面积 = 底 × 高', 18, '#475569', 700);
+        markup += text(720, 202, '三角形面积正好是这个矩形的一半', 18, '#475569', 700);
+
+        updateStats({
+          labels: ['底', '高', '底×高', '面积'],
+          values: [`${fmt(base)}`, `${fmt(height)}`, `${fmt(base * height)}`, `${fmt(base * height / 2)}`],
+          formula: 'S = 底 × 高 ÷ 2',
+          tip: '教学提示：先让学生找“与底对应的高”，再说明三角形面积是同底同高矩形面积的一半。',
+          briefs: [
+            { title: '考点关键词', text: '三角形面积公式：面积 = 底 × 高 ÷ 2。' },
+            { title: '读图重点', text: '高必须是顶点到底边所在直线的垂线段，不是随便一条斜线。' },
+            { title: '解题切入', text: '求面积题先确定哪条是底，再找与这条底对应的高。' }
+          ],
+          footer: '说明：紫色虚线矩形只用于说明“底乘高”的来源，帮助学生理解“为什么要除以 2”。'
+        });
+      } else if (mode === 'specialLines') {
+        markup += line(C.x, C.y, foot.x, foot.y, '#7c3aed', 3, '10 8');
+        markup += line(C.x, C.y, medianPoint.x, medianPoint.y, '#f97316', 3, '10 8');
+        markup += line(C.x, C.y, bisectorPoint.x, bisectorPoint.y, '#059669', 3, '10 8');
+        markup += circle(foot.x, foot.y, 5, '#7c3aed');
+        markup += circle(medianPoint.x, medianPoint.y, 5, '#f97316');
+        markup += circle(bisectorPoint.x, bisectorPoint.y, 5, '#059669');
+        markup += text(foot.x + 18, foot.y - 16, 'D', 18, '#7c3aed');
+        markup += text(medianPoint.x, medianPoint.y + 24, 'M', 18, '#f97316');
+        markup += text(bisectorPoint.x, bisectorPoint.y - 16, 'E', 18, '#059669');
+        markup += `<rect x="${foot.x - 18}" y="${foot.y - 18}" width="18" height="18" fill="none" stroke="#7c3aed" stroke-width="2" />`;
+        markup += sideTicks(A, medianPoint, 1, '#f97316');
+        markup += sideTicks(medianPoint, B, 1, '#f97316');
+        markup += text(720, 60, '高、中线、角平分线可以从同一顶点作出', 22, '#111827', 900);
+        markup += text(720, 110, 'CD：高', 20, '#7c3aed', 900);
+        markup += text(720, 142, 'CM：中线', 20, '#f97316', 900);
+        markup += text(720, 174, 'CE：角平分线', 20, '#059669', 900);
+        markup += text(720, 220, '高垂直于底边', 18, '#475569', 700);
+        markup += text(720, 250, '中线平分对边', 18, '#475569', 700);
+        markup += text(720, 280, '角平分线平分顶角', 18, '#475569', 700);
+
+        updateStats({
+          labels: ['高 CD', '中线 CM', '角平分线 CE', '顶点角'],
+          values: [`${fmt(distance(C, foot))}`, `${fmt(distance(C, medianPoint))}`, `${fmt(distance(C, bisectorPoint))}`, `${fmt(angleC)}°`],
+          formula: '高、 中线、角平分线是三角形中的三类重要线段',
+          tip: '教学提示：这三条线常被学生混淆，课堂上应抓住三个关键词：垂直、平分边、平分角。',
+          briefs: [
+            { title: '考点关键词', text: '高：垂线段；中线：连接顶点与对边中点；角平分线：平分一个角。' },
+            { title: '读图重点', text: '先看线段落在哪，再看它满足的性质，不能只看它“长得像不像”。' },
+            { title: '解题切入', text: '综合题常把三种线段放在同一图里，识别条件比计算更关键。' }
+          ],
+          footer: '说明：本模式统一从顶点 C 出发作线，便于直观对比三种线段的定义差异。'
+        });
+      } else if (mode === 'classification') {
+        const infoX = 606;
+        const infoY = 88;
+        const isRight = angleType === '直角三角形';
+        const maxVertex = Math.max(angleA, angleB, angleC) === angleA ? A : Math.max(angleA, angleB, angleC) === angleB ? B : C;
+
+        if (isRight) {
+          markup += `<rect x="${maxVertex.x - 18}" y="${maxVertex.y - 18}" width="18" height="18" fill="none" stroke="#111827" stroke-width="2.2" />`;
+        }
+
+        markup += rect(582, 28, 296, 360, 'rgba(255,255,255,0.88)', '#dbe3ef', 22);
+        markup += text(730, 58, '同一图形可从“边”与“角”两条线索分类', 20, '#111827', 900);
+        markup += `<rect x="${infoX}" y="${infoY}" width="248" height="88" rx="20" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6" />`;
+        markup += `<rect x="${infoX}" y="${infoY + 110}" width="248" height="88" rx="20" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.6" />`;
+        markup += text(infoX + 124, infoY + 28, '按边分类', 18, '#2563eb', 800);
+        markup += text(infoX + 124, infoY + 58, sideType, 20, '#2563eb', 900);
+        markup += text(infoX + 124, infoY + 138, '按角分类', 18, '#059669', 800);
+        markup += text(infoX + 124, infoY + 168, angleType, 20, '#059669', 900);
+        markup += text(730, 322, '课堂可先问：', 18, '#7c3aed', 800);
+        markup += text(730, 354, '1. 有没有相等的边？', 18, '#475569', 700);
+        markup += text(730, 386, '2. 有没有直角或钝角？', 18, '#475569', 700);
+
+        updateStats({
+          labels: ['按边分类', '按角分类', '最长边', '最大角'],
+          values: [sideType, angleType, `${fmt(longest)}`, `${fmt(Math.max(angleA, angleB, angleC))}°`],
+          formula: '三角形可按边分类，也可按角分类',
+          tip: '教学提示：分类题不要混淆标准。先按“边”判断是否等腰、等边，再按“角”判断是锐角、直角还是钝角。',
+          briefs: [
+            { title: '考点关键词', text: '按边分类：不等边、等腰、等边；按角分类：锐角、直角、钝角。' },
+            { title: '读图重点', text: '同一个三角形可以同时拥有一个“边的名称”和一个“角的名称”。' },
+            { title: '解题切入', text: '看到“分类”题，先明确题目要求按边还是按角，不要交叉作答。' }
+          ],
+          footer: '说明：这个模式用于补足常见基础考点，方便和角度、边长关系一起做综合复习。'
+        });
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    [baseRange, xRange, heightRange].forEach((input) => {
+      input.addEventListener('input', update);
+    });
+
+    modeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        mode = button.dataset.mode;
+        modeButtons.forEach((item) => item.classList.toggle('active', item === button));
+        update();
+      });
+    });
+
+    congruenceButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        congruenceCase = button.dataset.case;
+        congruenceButtons.forEach((item) => item.classList.toggle('active', item === button));
+        update();
+      });
+    });
+
+    Array.from(document.querySelectorAll('.preset-btn')).forEach((button) => {
+      button.addEventListener('click', () => setPreset(button.dataset.preset));
+    });
+
+    update();
+  </script>
+</body>
+</html>
